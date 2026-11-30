@@ -51,15 +51,22 @@
   .hero .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
   .stage{position:relative;margin-top:44px;padding-bottom:170px}
   .stage::after{content:"";position:absolute;left:-50vw;right:-50vw;bottom:0;height:120px;background:linear-gradient(rgba(8,8,8,0),var(--bg));z-index:1;pointer-events:none}
-  .horizon{position:absolute;left:50%;top:150px;width:2400px;height:2400px;margin-left:-1200px;border-radius:50%;background:var(--bg);
+  .horizon{position:absolute;left:50%;top:262px;width:2400px;height:2400px;margin-left:-1200px;border-radius:50%;background:var(--bg);
     border-top:2px solid var(--gold2);box-shadow:0 -22px 70px 6px rgba(210,169,95,.55),0 -90px 220px 40px rgba(210,169,95,.22),inset 0 60px 120px -30px rgba(210,169,95,.35)}
-  .plan{position:relative;z-index:2;width:min(980px,100%);margin:0 auto}
-  .plan .fields{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;padding:14px;border-radius:20px;border:1px solid var(--line);background:rgba(16,16,16,.86);backdrop-filter:blur(8px)}
+  .plan{position:relative;z-index:2;width:min(1100px,100%);margin:0 auto}
+  .plan .fields{display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:end;padding:28px 28px 22px;border-radius:28px;border:1.5px solid rgba(240,217,166,.6);background:rgba(20,18,15,.96);
+    box-shadow:0 0 0 7px rgba(210,169,95,.09),0 0 90px rgba(210,169,95,.32),0 34px 90px rgba(0,0,0,.65)}
+  .plan .ttl{grid-column:1/-1;font:400 44px/1 var(--display);text-transform:uppercase;text-align:left;margin-bottom:2px}
+  .plan .btn.solid{height:70px;padding:0 36px;border-radius:16px;background:var(--gold);border-color:var(--gold);font-size:19px;font-weight:800;box-shadow:0 10px 36px rgba(210,169,95,.5);animation:planglow 2.6s ease-in-out infinite}
+  .plan .btn.solid:hover{background:var(--gold2);border-color:var(--gold2)}
+  @keyframes planglow{0%,100%{box-shadow:0 10px 36px rgba(210,169,95,.42)}50%{box-shadow:0 10px 54px 6px rgba(240,217,166,.75)}}
+  @media (prefers-reduced-motion:reduce){.plan .btn.solid{animation:none}}
   .f{display:flex;flex-direction:column;gap:6px;text-align:left}
-  .f span{font-size:12px;font-weight:700;color:var(--mute);padding-left:4px}
-  .f input{height:52px;border-radius:12px;border:1px solid var(--line);background:#0b0b0b;padding:0 14px;font:600 16px var(--body);color:var(--ink);outline:none;width:100%}
-  .f input:focus{border-color:var(--gold)}
-  .plan .msg{grid-column:1/-1;font-size:13px;color:var(--mute);text-align:center}
+  .f span{font-size:14px;font-weight:700;color:#cfc9bd;padding-left:4px}
+  .f input{height:70px;border-radius:16px;border:1.5px solid rgba(244,241,234,.26);background:#211f1b;padding:0 20px;font:600 20px var(--body);color:var(--ink);outline:none;width:100%}
+  .f input::placeholder{color:#8f897d}
+  .f input:focus{border-color:var(--gold2);box-shadow:0 0 0 4px rgba(210,169,95,.25)}
+  .plan .msg{grid-column:1/-1;font-size:15px;font-weight:500;color:#b9b3a7;text-align:center}
   .plan .msg a{text-decoration:underline}
   .plan .done{display:none;padding:22px;border-radius:20px;border:1px solid var(--line);background:rgba(16,16,16,.9);text-align:center}
   .plan .done a{text-decoration:underline;font-weight:700}
@@ -146,8 +153,11 @@
   @media (max-width:600px){
     .wrap{padding:0 16px}
     .nav .btn{display:none}
-    .horizon{top:330px}
+    .horizon{top:470px}
     .stage{padding-bottom:110px}
+    .plan .fields{padding:20px 16px 18px;border-radius:22px}
+    .plan .ttl{font-size:30px;text-align:center}
+    .f input,.plan .btn.solid{height:64px}
     .hero{padding-top:20px}
     .hero .ctas .btn{width:100%}
     .say{padding:50px 0 70px}
@@ -190,6 +200,7 @@ fbq('init','1146721501546311');fbq('track','PageView');
       <div class="fields">
         <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <input type="hidden" name="running_ads" value="Not asked">
+        <p class="ttl">Get your free ads plan.</p>
         <label class="f"><span>Your brand's Instagram</span><input name="instagram" placeholder="@yourbrand" required></label>
         <label class="f"><span>Email</span><input name="email" type="email" placeholder="you@brand.com" required></label>
         <button class="btn solid" type="submit"><span class="lbl">Send me my plan</span></button>
@@ -265,6 +276,7 @@ fbq('init','1146721501546311');fbq('track','PageView');
       <div class="fields">
         <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <input type="hidden" name="running_ads" value="Not asked">
+        <p class="ttl">Get your free ads plan.</p>
         <label class="f"><span>Your brand's Instagram</span><input name="instagram" placeholder="@yourbrand" required></label>
         <label class="f"><span>Email</span><input name="email" type="email" placeholder="you@brand.com" required></label>
         <button class="btn solid" type="submit"><span class="lbl">Send me my plan</span></button>
