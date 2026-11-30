@@ -141,6 +141,7 @@
   .legal{border-top:1px solid var(--line);margin-top:24px;padding-top:20px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
   .sticky{display:none}
   .mid-m{display:none}
+  .strip{display:none}
 
   @media (max-width:900px){
     .links{display:none}
@@ -162,7 +163,12 @@
     .hero .ctas .btn{width:100%}
     .say{padding:50px 0 70px}
     .made,.get,.how,.faq{padding-bottom:76px}
-    .arc .mid{display:none}
+    .arc-box{display:none}
+    .strip{display:block;overflow:hidden;margin:0 -16px}
+    .strip-row{display:flex;gap:12px;width:max-content;animation:strip 46s linear infinite}
+    .strip img{width:200px;height:250px;object-fit:cover;border-radius:16px;border:1px solid rgba(244,241,234,.18);flex:none}
+    @keyframes strip{to{transform:translateX(calc(-50% - 6px))}}
+    @media (prefers-reduced-motion:reduce){.strip{overflow-x:auto}.strip-row{animation:none}}
     .mid-m{display:block;text-align:center;margin-top:26px}
     .mid-m h2{font-size:54px}
     .mid-m p{color:var(--mute);font-size:16px;margin:12px auto 20px;max-width:330px}
@@ -231,6 +237,9 @@ fbq('init','1146721501546311');fbq('track','PageView');
         <p>Client work and concept pieces. Yours get built from your own shoot, your prices and your words.</p>
         <a class="btn solid" href="#plan-top">Send me my plan</a>
       </div>
+    </div></div>
+    <div class="strip" aria-hidden="true"><div class="strip-row">
+      <img src="/work/sempre-it-disappears.jpg" alt="" loading="lazy"><img src="/work/hajime-live.jpg" alt="" loading="lazy"><img src="/work/concept-casa-mare.jpg" alt="" loading="lazy"><img src="/work/sempre-one-ingredient.jpg" alt="" loading="lazy"><img src="/work/concept-hollow-park.jpg" alt="" loading="lazy"><img src="/work/pardemi-ice-hero.jpg" alt="" loading="lazy"><img src="/work/concept-ore-denim.jpg" alt="" loading="lazy"><img src="/work/hajime-black-friday.jpg" alt="" loading="lazy"><img src="/work/concept-salt-hour.jpg" alt="" loading="lazy"><img src="/work/sempre-third.jpg" alt="" loading="lazy"><img src="/work/pardemi-ice-colors.jpg" alt="" loading="lazy"><img src="/work/sempre-it-disappears.jpg" alt="" loading="lazy"><img src="/work/hajime-live.jpg" alt="" loading="lazy"><img src="/work/concept-casa-mare.jpg" alt="" loading="lazy"><img src="/work/sempre-one-ingredient.jpg" alt="" loading="lazy"><img src="/work/concept-hollow-park.jpg" alt="" loading="lazy"><img src="/work/pardemi-ice-hero.jpg" alt="" loading="lazy"><img src="/work/concept-ore-denim.jpg" alt="" loading="lazy"><img src="/work/hajime-black-friday.jpg" alt="" loading="lazy"><img src="/work/concept-salt-hour.jpg" alt="" loading="lazy"><img src="/work/sempre-third.jpg" alt="" loading="lazy"><img src="/work/pardemi-ice-colors.jpg" alt="" loading="lazy">
     </div></div>
     <div class="mid-m">
       <h2 class="disp">Ads we make.</h2>
