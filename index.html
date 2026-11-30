@@ -49,16 +49,11 @@
   .hero h1{font-size:clamp(64px,9.6vw,150px);margin-top:26px}
   .hero .sub{max-width:600px;margin:22px auto 0;font-size:19px;font-weight:500;color:var(--mute)}
   .hero .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
-  .stage{position:relative;margin-top:56px;padding-bottom:150px}
-  .horizon{position:absolute;left:50%;top:46%;width:2400px;height:2400px;margin-left:-1200px;border-radius:50%;background:var(--bg);
+  .stage{position:relative;margin-top:44px;padding-bottom:170px}
+  .stage::after{content:"";position:absolute;left:-50vw;right:-50vw;bottom:0;height:120px;background:linear-gradient(rgba(8,8,8,0),var(--bg));z-index:1;pointer-events:none}
+  .horizon{position:absolute;left:50%;top:150px;width:2400px;height:2400px;margin-left:-1200px;border-radius:50%;background:var(--bg);
     border-top:2px solid var(--gold2);box-shadow:0 -22px 70px 6px rgba(210,169,95,.55),0 -90px 220px 40px rgba(210,169,95,.22),inset 0 60px 120px -30px rgba(210,169,95,.35)}
-  .vsl-frame{position:relative;z-index:2;display:block;width:min(980px,100%);margin:0 auto;aspect-ratio:16/9;border-radius:22px;overflow:hidden;border:1px solid rgba(244,241,234,.16);background:#0b0b0b;cursor:pointer;padding:0;box-shadow:0 40px 120px rgba(0,0,0,.7)}
-  .vsl-frame img,.vsl-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-  .vsl-play{position:absolute;left:22px;bottom:22px;display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 22px 0 10px;border-radius:999px;background:var(--ink);color:#0b0b0b;font:700 15px var(--body)}
-  .vsl-play .tri{width:38px;height:38px;border-radius:50%;background:#0b0b0b;display:grid;place-items:center}
-  .vsl-play .tri::after{content:"";border-left:12px solid var(--ink);border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
-  .vsl-frame.playing .vsl-play,.vsl-frame.playing img{display:none}
-  .plan{position:relative;z-index:2;width:min(980px,100%);margin:22px auto 0}
+  .plan{position:relative;z-index:2;width:min(980px,100%);margin:0 auto}
   .plan .fields{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;padding:14px;border-radius:20px;border:1px solid var(--line);background:rgba(16,16,16,.86);backdrop-filter:blur(8px)}
   .f{display:flex;flex-direction:column;gap:6px;text-align:left}
   .f span{font-size:12px;font-weight:700;color:var(--mute);padding-left:4px}
@@ -151,11 +146,10 @@
   @media (max-width:600px){
     .wrap{padding:0 16px}
     .nav .btn{display:none}
+    .horizon{top:330px}
+    .stage{padding-bottom:110px}
     .hero{padding-top:20px}
     .hero .ctas .btn{width:100%}
-    .vsl-frame{border-radius:16px}
-    .vsl-play{left:10px;top:10px;bottom:auto;height:42px;font-size:12px;padding:0 14px 0 5px}
-    .vsl-play .tri{width:32px;height:32px}
     .say{padding:50px 0 70px}
     .made,.get,.how,.faq{padding-bottom:76px}
     .arc .mid{display:none}
@@ -192,10 +186,6 @@ fbq('init','1146721501546311');fbq('track','PageView');
     <p class="sub">We make and run the Instagram and Facebook ads for streetwear and clothing brands. One flat monthly fee. No cut of your sales.</p>
     <div class="stage">
       <div class="horizon" aria-hidden="true"></div>
-      <button class="vsl-frame" type="button" aria-label="Play the video" data-src="/vsl.mp4" id="watch">
-        <img src="/vsl-poster.jpg" alt="Your drop is live. Orders today: 0.">
-        <span class="vsl-play"><span class="tri"></span>Play, about 1 minute</span>
-      </button>
       <form class="plan plan-form" id="plan-top" novalidate>
       <div class="fields">
         <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
@@ -209,10 +199,6 @@ fbq('init','1146721501546311');fbq('track','PageView');
     </form>
     </div>
   </div>
-</section>
-
-<section class="say">
-  <div class="wrap"><p>Your shoots and your customers become the ads. They stay on, every day, and get checked every day. <span>You keep your ad account, your ad money and all of your sales.</span></p></div>
 </section>
 
 <section class="made" id="work">
@@ -241,6 +227,10 @@ fbq('init','1146721501546311');fbq('track','PageView');
       <a class="btn solid" href="#plan-top">Send me my plan</a>
     </div>
   </div>
+</section>
+
+<section class="say">
+  <div class="wrap"><p>Your shoots and your customers become the ads. They stay on, every day, and get checked every day. <span>You keep your ad account, your ad money and all of your sales.</span></p></div>
 </section>
 
 <section class="get" id="get">
@@ -318,14 +308,6 @@ fbq('init','1146721501546311');fbq('track','PageView');
   var arc = document.querySelector(".arc"), box = document.querySelector(".arc-box");
   function fit() { var s = Math.min(1, box.clientWidth / 1160); arc.style.transform = "scale(" + s + ")"; box.style.height = Math.round((window.innerWidth <= 600 ? 480 : 720) * s) + "px"; }
   fit(); window.addEventListener("resize", fit);
-
-  var vf = document.querySelector(".vsl-frame");
-  vf.addEventListener("click", function () {
-    if (vf.classList.contains("playing")) return;
-    var v = document.createElement("video");
-    v.src = vf.getAttribute("data-src"); v.controls = true; v.autoplay = true; v.playsInline = true;
-    vf.appendChild(v); vf.classList.add("playing");
-  });
 
   var sc = document.querySelector(".sticky"), forms = document.querySelectorAll(".plan-form"), seen = 0;
   if ("IntersectionObserver" in window) {
