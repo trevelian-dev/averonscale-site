@@ -9,7 +9,7 @@
 <meta property="og:description" content="Ads run and made for streetwear and clothing brands. One flat monthly fee. No percentage of your sales.">
 <meta property="og:image" content="https://averonscale.com/og.png">
 <link rel="canonical" href="https://averonscale.com/">
-<meta name="theme-color" content="#0d0d0d">
+<meta name="theme-color" content="#070707">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -17,156 +17,156 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Archivo:wdth,wght@100..125,800..900&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --ink:#0d0d0d; --ink2:#1a1a1a; --cream:#efe8dc; --cream2:#e4dccd; --gold:#d2a95f; --gold2:#b98d43;
-    --grey:#8d877b; --line:rgba(13,13,13,.14); --dline:rgba(239,232,220,.12);
-    --display:"Anton","Impact","Arial Narrow",sans-serif; --body:"Inter","Helvetica Neue",Arial,sans-serif;
-  }
+  :root{--bg:#070707;--panel:#101010;--line:rgba(244,241,234,.09);--ink:#f4f1ea;--mute:#9a958b;--gold:#d2a95f;--gold2:#f0d9a6;
+    --display:"Anton","Impact","Arial Narrow",sans-serif;--body:"Inter","Helvetica Neue",Arial,sans-serif}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:var(--ink);color:var(--cream);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body{background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:inherit;text-decoration:none}
   img{display:block;max-width:100%}
-  i,em{font-style:normal}
-  .wrap{max-width:1280px;margin:0 auto;padding:0 24px}
-  .disp{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.005em;line-height:.9}
-  .btn{display:inline-flex;align-items:center;gap:12px;height:54px;padding:0 10px 0 24px;border-radius:999px;font:700 15px var(--body);border:0;cursor:pointer;white-space:nowrap;transition:transform .15s}
-  .btn:hover{transform:translateY(-2px)}
-  .btn .ar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:16px}
-  .btn.dark{background:var(--ink);color:var(--cream)} .btn.dark .ar{background:var(--gold);color:var(--ink)}
-  .btn.gold{background:var(--gold);color:var(--ink)} .btn.gold .ar{background:var(--ink);color:var(--gold)}
-  .btn.line{background:transparent;color:var(--ink);border:2px solid var(--ink);padding:0 24px}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  .disp{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.005em;line-height:.92}
+  .btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 26px;border-radius:14px;font:700 15px var(--body);border:1px solid var(--line);background:rgba(244,241,234,.06);color:var(--ink);cursor:pointer;white-space:nowrap;transition:background .15s}
+  .btn:hover{background:rgba(244,241,234,.12)}
+  .btn.solid{background:var(--ink);color:#0b0b0b;border-color:var(--ink)}
+  .btn.solid:hover{background:#fff}
   .btn[disabled]{opacity:.6;cursor:wait}
+  .center{text-align:center}
+  section{position:relative}
 
-  /* ---------- HERO (black and white) ---------- */
-  .hero-wrap{padding:16px 16px 0}
-  .hero{position:relative;max-width:1400px;margin:0 auto;border-radius:30px;background:#0b0b0b;color:#f4f1ea;overflow:hidden;min-height:700px;padding:22px 34px 44px;border:1px solid rgba(255,255,255,.09)}
-  .hero::after{content:"";position:absolute;inset:0;border-radius:30px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E");mix-blend-mode:screen}
-  .nav{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:20px}
-  .brand{display:flex;align-items:center;gap:10px;font:800 18px var(--body);letter-spacing:-.01em;color:#f4f1ea}
-  .brand img{width:34px;height:34px;border-radius:8px;filter:grayscale(1)}
-  .links{display:flex;gap:30px;font-weight:600;font-size:15px;color:#f4f1ea}
-  .links a{opacity:.7} .links a:hover{opacity:1}
-  .nav .btn{height:46px;font-size:14px;padding:0 8px 0 18px} .nav .btn .ar{width:30px;height:30px}
-  .menu-btn{display:none;height:42px;padding:0 16px;border-radius:999px;border:2px solid #f4f1ea;background:transparent;font:700 14px var(--body);color:#f4f1ea}
-  .btn.white{background:#f4f1ea;color:#0b0b0b} .btn.white .ar{background:#0b0b0b;color:#f4f1ea}
-  .btn.black{background:#0b0b0b;color:#f4f1ea} .btn.black .ar{background:#f4f1ea;color:#0b0b0b}
-  .btn.wline{background:transparent;color:#f4f1ea;border:2px solid rgba(244,241,234,.8);padding:0 24px}
-  .hero-grid{position:relative;z-index:3;display:grid;grid-template-columns:1.2fr .8fr;gap:56px;margin-top:64px;align-items:end}
-  .hero h1{font-size:clamp(80px,10.4vw,172px);color:#f4f1ea}
-  .hero .sub{max-width:500px;margin-top:26px;font-size:19px;font-weight:500;color:#aaa59b}
-  .hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-  .stats{display:flex;gap:0;margin-top:56px;border-top:2px solid rgba(244,241,234,.7);max-width:660px}
-  .stat{flex:1;padding:18px 18px 0 0}
-  .stat + .stat{padding-left:18px;border-left:1px solid rgba(244,241,234,.2)}
-  .stat b{display:block;font:400 clamp(38px,4vw,56px)/1 var(--display);letter-spacing:.01em;color:#f4f1ea}
-  .stat span{display:block;margin-top:6px;font-size:13px;font-weight:600;color:#8f8a81;line-height:1.3}
-  .form.hform{position:relative;top:auto;background:#f4f1ea;color:#0b0b0b;border-radius:24px;padding:30px}
-  .hform .lead,.hform .msg{color:#5b574f}
-  .hform .field input,.hform .field select{background:#fff;border-color:rgba(11,11,11,.16)}
-  .hform .field input:focus,.hform .field select:focus{border-color:#0b0b0b;background:#fff}
+  /* nav */
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0}
+  .brand{display:flex;align-items:center;gap:10px;font:800 18px var(--body);letter-spacing:-.01em}
+  .brand img{width:32px;height:32px;border-radius:8px;filter:grayscale(1)}
+  .links{display:flex;gap:30px;font-weight:600;font-size:15px;color:var(--mute)}
+  .links a:hover{color:var(--ink)}
+  .nav .btn{height:44px;padding:0 18px;font-size:14px}
 
-  /* ---------- CREAM ---------- */
-  .cream{background:var(--cream);color:var(--ink);border-radius:30px;margin:16px;padding:110px 0 100px}
-  .big2{font-size:clamp(52px,7.2vw,118px)}
-  .big2 .g{color:#a39d90}
-  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:70px}
-  .card{background:#fff;border-radius:22px;padding:26px 24px 28px;border:1px solid var(--line)}
-  .ico{width:46px;height:46px;border-radius:12px;background:var(--ink);display:grid;place-items:center;margin-bottom:46px}
-  .ico svg{width:24px;height:24px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .card h3{font:400 28px/1 var(--display);text-transform:uppercase;margin-bottom:10px}
-  .card p{color:#555046;font-size:15px}
+  /* hero */
+  .hero{padding:46px 0 0;text-align:center;overflow:hidden}
+  .pill{display:inline-flex;align-items:center;gap:10px;height:36px;padding:0 16px 0 6px;border-radius:999px;border:1px solid var(--line);background:rgba(244,241,234,.05);font:600 13px var(--body);color:#cfc9bd}
+  .pill b{height:24px;padding:0 10px;border-radius:999px;background:var(--gold);color:#0b0b0b;font:800 12px/24px var(--body)}
+  .hero h1{font-size:clamp(64px,9.6vw,150px);margin-top:26px}
+  .hero .sub{max-width:600px;margin:22px auto 0;font-size:19px;font-weight:500;color:var(--mute)}
+  .hero .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+  .stage{position:relative;margin-top:56px;padding-bottom:150px}
+  .horizon{position:absolute;left:50%;top:46%;width:2400px;height:2400px;margin-left:-1200px;border-radius:50%;background:var(--bg);
+    border-top:2px solid var(--gold2);box-shadow:0 -22px 70px 6px rgba(210,169,95,.55),0 -90px 220px 40px rgba(210,169,95,.22),inset 0 60px 120px -30px rgba(210,169,95,.35)}
+  .vsl-frame{position:relative;z-index:2;display:block;width:min(980px,100%);margin:0 auto;aspect-ratio:16/9;border-radius:22px;overflow:hidden;border:1px solid rgba(244,241,234,.16);background:#0b0b0b;cursor:pointer;padding:0;box-shadow:0 40px 120px rgba(0,0,0,.7)}
+  .vsl-frame img,.vsl-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .vsl-play{position:absolute;left:22px;bottom:22px;display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 22px 0 10px;border-radius:999px;background:var(--ink);color:#0b0b0b;font:700 15px var(--body)}
+  .vsl-play .tri{width:38px;height:38px;border-radius:50%;background:#0b0b0b;display:grid;place-items:center}
+  .vsl-play .tri::after{content:"";border-left:12px solid var(--ink);border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+  .vsl-frame.playing .vsl-play,.vsl-frame.playing img{display:none}
+  .plan{position:relative;z-index:2;width:min(980px,100%);margin:22px auto 0}
+  .plan .fields{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;padding:14px;border-radius:20px;border:1px solid var(--line);background:rgba(16,16,16,.86);backdrop-filter:blur(8px)}
+  .f{display:flex;flex-direction:column;gap:6px;text-align:left}
+  .f span{font-size:12px;font-weight:700;color:var(--mute);padding-left:4px}
+  .f input{height:52px;border-radius:12px;border:1px solid var(--line);background:#0b0b0b;padding:0 14px;font:600 16px var(--body);color:var(--ink);outline:none;width:100%}
+  .f input:focus{border-color:var(--gold)}
+  .plan .msg{grid-column:1/-1;font-size:13px;color:var(--mute);text-align:center}
+  .plan .msg a{text-decoration:underline}
+  .plan .done{display:none;padding:22px;border-radius:20px;border:1px solid var(--line);background:rgba(16,16,16,.9);text-align:center}
+  .plan .done a{text-decoration:underline;font-weight:700}
+  .plan.sent .fields{display:none}.plan.sent .done{display:block}
 
-  /* ---------- DARK ---------- */
-  .sec-dark{padding:120px 0}
-  .split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-  .sec-dark h2{font-size:clamp(56px,7vw,112px);color:var(--cream)}
-  .sec-dark h2 .g{color:var(--gold)}
-  .lede{font-size:19px;color:#b9b2a5;margin-top:24px;max-width:520px}
-  .probs{display:grid;gap:12px}
-  .prob{display:flex;align-items:center;gap:16px;background:var(--ink2);border:1px solid var(--dline);border-radius:18px;padding:20px 22px}
-  .prob .x{flex:none;width:36px;height:36px;border-radius:50%;background:rgba(210,169,95,.14);color:var(--gold);display:grid;place-items:center;font-weight:800}
-  .prob b{display:block;font-weight:700;font-size:17px}
-  .prob span{display:block;color:var(--grey);font-size:14px;margin-top:2px}
-  .prob.fix{background:var(--gold);color:var(--ink);border-color:var(--gold)}
-  .prob.fix .x{background:var(--ink);color:var(--gold)}
-  .prob.fix span{color:#3a3122}
+  /* statement */
+  .say{padding:70px 0 110px;text-align:center}
+  .say p{max-width:900px;margin:0 auto;font:600 clamp(24px,3.1vw,40px)/1.25 var(--body);letter-spacing:-.02em}
+  .say p span{color:var(--mute)}
 
-  /* ---------- RESULTS ---------- */
-  .results{background:var(--cream);color:var(--ink);border-radius:30px;margin:16px;padding:110px 0}
-  .res-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
-  .res-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px;margin-top:60px}
-  .res{border-radius:24px;padding:30px 28px;display:flex;flex-direction:column;justify-content:space-between;min-height:300px}
-  .res.k{background:var(--ink);color:var(--cream)}
-  .res.w{background:#fff;border:1px solid var(--line)}
-  .res small{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
-  .res.k small{color:var(--gold)}
-  .res .num{font:400 clamp(60px,6vw,92px)/.9 var(--display);margin:18px 0 10px}
-  .res p{font-size:15px;color:#5a554b} .res.k p{color:#b9b2a5}
-  .note{margin-top:22px;font-size:13px;color:#7a7468;max-width:760px}
+  /* ads arc */
+  .made{padding:30px 0 120px;overflow:hidden}
+  .arc-box{position:relative;margin:0 auto;border:1px solid var(--line);border-radius:30px;background:radial-gradient(120% 90% at 50% 100%,rgba(210,169,95,.13),transparent 60%),var(--panel);overflow:hidden}
+  .arc{position:relative;width:1160px;height:720px;transform-origin:0 0}
+  .arc img{position:absolute;width:150px;height:188px;object-fit:cover;border-radius:16px;border:1px solid rgba(244,241,234,.18);box-shadow:0 18px 40px rgba(0,0,0,.55)}
+  .arc .mid{position:absolute;left:0;right:0;top:372px;text-align:center}
+  .arc h2{font-size:84px}
+  .arc .mid p{max-width:430px;margin:14px auto 22px;color:var(--mute);font-size:16px}
 
-  /* ---------- STEPS + FORM ---------- */
-  .how{padding:120px 0 110px}
-  .how-grid{display:grid;grid-template-columns:1fr 480px;gap:60px;align-items:start}
-  .steps{margin-top:44px;display:grid;gap:12px}
-  .step{display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:start;padding:22px;border:1px solid var(--dline);border-radius:20px;background:var(--ink2)}
-  .step .n{font:400 46px/1 var(--display);color:var(--gold)}
-  .step h3{font:400 26px/1 var(--display);text-transform:uppercase;margin-bottom:6px}
-  .step p{color:#b9b2a5;font-size:15px}
-  .form{background:var(--gold);color:var(--ink);border-radius:26px;padding:32px;position:sticky;top:20px}
-  .form h3{font:400 46px/.95 var(--display);text-transform:uppercase}
-  .form .lead{font-size:15px;font-weight:500;margin:10px 0 18px;color:#3a3122}
-  .field{display:flex;flex-direction:column;gap:6px;margin-top:12px}
-  .field label{font-size:13px;font-weight:700}
-  .field input,.field select{height:52px;border-radius:14px;border:2px solid rgba(13,13,13,.25);background:#f3e3c3;padding:0 14px;font:600 16px var(--body);color:var(--ink);outline:none;width:100%}
-  .field input:focus,.field select:focus{border-color:var(--ink);background:#fff6e4}
-  .form .btn{width:100%;justify-content:space-between;margin-top:20px}
-  .form .msg{font-size:13px;margin-top:12px;color:#3a3122}
-  .form .done{display:none;padding:20px 0 4px}
-  .form.sent .fields{display:none} .form.sent .done{display:block}
+  /* what you get */
+  .get{padding:0 0 110px}
+  .get h2{font-size:clamp(46px,6vw,92px);text-align:center;margin-bottom:46px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .card{border:1px solid var(--line);border-radius:24px;background:var(--panel);padding:28px 26px 0;text-align:center;overflow:hidden;display:flex;flex-direction:column}
+  .card h3{font:400 32px/1 var(--display);text-transform:uppercase}
+  .card p{color:var(--mute);font-size:15px;margin:10px auto 24px;max-width:300px}
+  .ui{margin-top:auto;border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;background:#0b0b0b;padding:20px;min-height:190px;text-align:left}
+  .ui .sp{font-size:11px;font-weight:700;color:var(--mute)}
+  .ui .hd{font:400 34px/.95 var(--display);text-transform:uppercase;margin:10px 0 8px}
+  .ui .tx{font-size:13px;color:#cfc9bd}
+  .ui .cta{display:inline-block;margin-top:14px;background:var(--ink);color:#0b0b0b;border-radius:999px;padding:8px 16px;font:800 12px var(--body)}
+  .days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+  .days b{height:44px;border-radius:9px;background:var(--ink)}
+  .days b:nth-child(n+12){background:var(--gold)}
+  .ui .cap{font-size:12px;font-weight:700;color:var(--mute);margin-top:14px}
+  .rep div{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:12px;font-size:13px;font-weight:600;color:#cfc9bd;padding:9px 0;border-bottom:1px solid var(--line)}
+  .rep div:last-child{border-bottom:0}
+  .rep u{display:block;height:10px;width:58%;border-radius:999px;background:rgba(244,241,234,.28);text-decoration:none}
+  .terms{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:44px}
+  .terms b{display:block;font-size:15px;font-weight:700}
+  .terms span{display:block;color:var(--mute);font-size:14px;margin-top:6px}
 
-  /* ---------- FOOTER ---------- */
-  footer{border-top:1px solid var(--dline);padding:70px 0 34px;color:var(--grey);font-size:15px}
-  footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
-  footer a{color:var(--cream)} footer a:hover{color:var(--gold)}
-  footer h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px;font-weight:600}
-  footer ul{list-style:none;display:grid;gap:10px}
-  .fbrand{display:flex;align-items:center;gap:10px;color:var(--cream);font:800 19px "Archivo",var(--body);font-stretch:112%}
-  .fbrand img{width:30px;height:30px;border-radius:7px}
-  .wordmark{grid-column:1/-1;font:900 clamp(56px,18vw,300px)/.8 "Archivo",var(--body);font-stretch:118%;letter-spacing:-.05em;color:var(--cream);margin-top:40px;white-space:nowrap;overflow:hidden;user-select:none}
+  /* steps */
+  .how{padding:0 0 110px}
+  .how h2{font-size:clamp(46px,6vw,92px);text-align:center;margin-bottom:46px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .step{border:1px solid var(--line);border-radius:24px;background:var(--panel);padding:26px}
+  .step .n{font:400 44px/1 var(--display);color:var(--gold)}
+  .step h3{font:400 28px/1 var(--display);text-transform:uppercase;margin:18px 0 8px}
+  .step p{color:var(--mute);font-size:15px}
+  .step p a{text-decoration:underline;color:var(--ink);font-weight:700}
+  .how .plan{margin-top:26px}
+
+  /* faq */
+  .faq{padding:0 0 120px}
+  .faq h2{font-size:clamp(46px,6vw,92px);text-align:center;margin-bottom:36px}
+  .qa{max-width:860px;margin:0 auto;border-top:1px solid var(--line)}
+  .qa details{border-bottom:1px solid var(--line)}
+  .qa summary{list-style:none;cursor:pointer;padding:24px 44px 24px 0;font:700 19px/1.3 var(--body);position:relative}
+  .qa summary::-webkit-details-marker{display:none}
+  .qa summary::after{content:"+";position:absolute;right:4px;top:18px;font:500 28px var(--body);color:var(--mute)}
+  .qa details[open] summary::after{content:"\2013"}
+  .qa p{padding:0 0 24px;color:var(--mute);max-width:720px}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:60px 0 34px;color:var(--mute);font-size:15px}
+  .foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+  .foot a{color:var(--ink)}
+  .foot ul{list-style:none;display:flex;gap:26px;flex-wrap:wrap}
+  .wordmark{font:900 clamp(56px,18vw,300px)/.8 "Archivo",var(--body);font-stretch:118%;letter-spacing:-.05em;color:var(--ink);margin-top:40px;white-space:nowrap;overflow:hidden;user-select:none}
   .wordmark span{display:inline-block;width:.15em;height:.15em;border-radius:50%;background:var(--gold);margin-left:.03em}
-  .legal{grid-column:1/-1;border-top:1px solid var(--dline);padding-top:22px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+  .legal{border-top:1px solid var(--line);margin-top:24px;padding-top:20px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+  .sticky{display:none}
+  .mid-m{display:none}
 
-  /* ---------- RESPONSIVE ---------- */
-  @media (max-width:1060px){
+  @media (max-width:900px){
     .links{display:none}
-    .menu-btn{display:inline-flex;align-items:center}
-    .links.open{display:flex;position:absolute;top:58px;left:0;right:0;flex-direction:column;gap:0;background:var(--ink);color:var(--cream);border-radius:20px;padding:12px 22px;z-index:20}
-    .links.open a{padding:12px 0;opacity:1}
-    .hero{min-height:0}
-    .hero-grid{grid-template-columns:1fr;gap:36px;margin-top:44px}
-    .hero{padding:18px 20px 22px}
-    .stats{margin-top:40px}
-    .cards{grid-template-columns:1fr 1fr}
-    .split,.how-grid{grid-template-columns:1fr}
-    .res-grid{grid-template-columns:1fr}
-    .form{position:static}
-    footer .wrap{grid-template-columns:1fr 1fr}
-    footer .wrap>div:first-child{grid-column:1/-1}
+    .cards,.steps{grid-template-columns:1fr}
+    .terms{grid-template-columns:1fr 1fr}
+    .plan .fields{grid-template-columns:1fr}
+    .stage{padding-bottom:90px}
+    .horizon{top:38%}
   }
   @media (max-width:600px){
-    .hero-wrap{padding:10px 10px 0}
+    .wrap{padding:0 16px}
     .nav .btn{display:none}
-    .hero h1{font-size:clamp(64px,21vw,110px)}
-    .hero .ctas .btn{width:100%;justify-content:space-between}
-    .stat{padding:14px 8px 0 0}.stat+.stat{padding-left:10px}
-    .stat b{font-size:30px}.stat span{font-size:11px}
-    .form.hform{padding:22px}
-    .cream,.results{margin:10px;padding:76px 0}
-    .cards{grid-template-columns:1fr}
-    .sec-dark,.how{padding:80px 0}
-    .form{padding:24px}
+    .hero{padding-top:20px}
+    .hero .ctas .btn{width:100%}
+    .vsl-frame{border-radius:16px}
+    .vsl-play{left:10px;top:10px;bottom:auto;height:42px;font-size:12px;padding:0 14px 0 5px}
+    .vsl-play .tri{width:32px;height:32px}
+    .say{padding:50px 0 70px}
+    .made,.get,.how,.faq{padding-bottom:76px}
+    .arc .mid{display:none}
+    .mid-m{display:block;text-align:center;margin-top:26px}
+    .mid-m h2{font-size:54px}
+    .mid-m p{color:var(--mute);font-size:16px;margin:12px auto 20px;max-width:330px}
+    .mid-m .btn{width:100%}
+    .sticky{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:50;height:54px;border-radius:14px;background:var(--ink);color:#0b0b0b;align-items:center;justify-content:center;font:700 15px var(--body);box-shadow:0 10px 30px rgba(0,0,0,.6);transform:translateY(90px);transition:transform .25s}
+    .sticky.on{transform:none}
   }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sticky{transition:none}}
 </style>
 <!-- Meta Pixel: Averon Scale -->
 <script>
@@ -177,133 +177,163 @@ fbq('init','1146721501546311');fbq('track','PageView');
 </head>
 <body>
 
-<div class="hero-wrap">
-<header class="hero">
+<header class="wrap">
   <nav class="nav">
     <a class="brand" href="/"><img src="/brand/favicon-64.png" alt="">Averon Scale</a>
-    <div class="links" id="links">
-      <a href="/how-it-works/">How it works</a><a href="/results/">Results</a><a href="/pricing/">Pricing</a><a href="/faq/">FAQ</a>
-    </div>
-    <div style="display:flex;gap:10px;align-items:center">
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="links">Menu</button>
-      <a class="btn white" href="#plan-top">Free ads plan <span class="ar">&rarr;</span></a>
-    </div>
+    <div class="links"><a href="#work">Ads we make</a><a href="#get">What you get</a><a href="#how">How it starts</a><a href="#faq">Questions</a></div>
+    <a class="btn solid" href="#plan-top">Free ads plan</a>
   </nav>
-
-  <div class="hero-grid">
-    <div>
-      <h1 class="disp">Sell out<br>the drop.</h1>
-      <p class="sub">We run and make the Instagram and Facebook ads for streetwear and clothing brands. One flat monthly fee. No cut of your sales.</p>
-      <div class="ctas">
-        <a class="btn white" href="/results/">See the numbers <span class="ar">&rarr;</span></a>
-        <a class="btn wline" href="/how-it-works/">How it works</a>
-      </div>
-      <div class="stats">
-        <div class="stat"><b>$131K</b><span>in sales from<br>ads we ran</span></div>
-        <div class="stat"><b>7.7x</b><span>sales per ad dollar,<br>every account</span></div>
-        <div class="stat"><b>0%</b><span>of your sales.<br>Ever.</span></div>
-      </div>
-    </div>
-    <form class="form hform plan-form" id="plan-top" novalidate>
-      <div class="fields">
-        <h3>Get your free ads plan</h3>
-        <p class="lead">Built around your next drop. No call needed.</p>
-        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-        <div class="field"><label for="ig0">Your brand's Instagram</label><input id="ig0" name="instagram" placeholder="@yourbrand" required></div>
-        <div class="field"><label for="em0">Email</label><input id="em0" name="email" type="email" placeholder="you@brand.com" required></div>
-        <div class="field"><label for="ra0">Running ads now?</label><select id="ra0" name="running_ads"><option>Not yet</option><option>Boosting posts only</option><option>Yes, under $1K a month</option><option>Yes, $1K to $5K a month</option><option>Yes, over $5K a month</option></select></div>
-        <button class="btn black" type="submit"><span class="lbl">Send me my plan</span> <span class="ar">&rarr;</span></button>
-        <p class="msg">Free. No percentage of your sales, ever.</p>
-      </div>
-      <div class="done"><h3>Got it.</h3><p class="lead">Your plan is on the way to your inbox.</p></div>
-    </form>
-  </div>
 </header>
-</div>
 
-<section class="cream">
+<section class="hero">
   <div class="wrap">
-    <h2 class="disp big2">Your brand doesn't need more posts. <span class="g">It needs ads that actually sell.</span></h2>
-    <div class="cards">
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></div><h3>Made from your content</h3><p>Your shoots, fit pics and customers turned into ads. No stock templates.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div><h3>Run every day</h3><p>Budget moves to what sells cheapest. Losers get cut fast.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div><h3>Every sale tracked</h3><p>Pixel and Conversions API on your store, so Meta learns who buys.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></div><h3>A Monday report</h3><p>Spend, sales and cost per sale. Ad spend stays on your own card.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec-dark">
-  <div class="wrap split">
-    <div>
-      <h2 class="disp">Different brands.<br><span class="g">Same problem.</span></h2>
-      <p class="lede">Most clothing brands run ads in bursts, and Meta never gets the time to learn who buys. So the money goes out and the drop still sits.</p>
-    </div>
-    <div class="probs">
-      <div class="prob"><div class="x">&times;</div><div><b>Boosting posts</b><span>Likes from people who were never going to buy.</span></div></div>
-      <div class="prob"><div class="x">&times;</div><div><b>Ads that stop before they learn</b><span>Turned off after three days, so Meta never finds your buyers.</span></div></div>
-      <div class="prob"><div class="x">&times;</div><div><b>No tracking on the store</b><span>Nobody knows what a sale actually costs.</span></div></div>
-      <div class="prob"><div class="x">&times;</div><div><b>Paying a cut of every sale</b><span>The better you do, the more of your margin walks out.</span></div></div>
-      <div class="prob fix"><div class="x">&rarr;</div><div><b>Ads that stay on and get smarter</b><span>Made from your content, tracked to the sale, one flat fee.</span></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="results">
-  <div class="wrap">
-    <div class="res-head">
-      <h2 class="disp big2">Real numbers.<br><span class="g">Not mockups.</span></h2>
-      <a class="btn line" href="/results/">See every number</a>
-    </div>
-    <div class="res-grid">
-      <div class="res k"><div><small>Streetwear brands</small><div class="num">$60K</div></div><p>in sales from about $10K in ads, across every streetwear brand we've run ads for, our founder's own label included.</p></div>
-      <div class="res w"><div><small>Fashion show tickets</small><div class="num">10x</div></div><p>$71K in ticket sales from about $7K in ads, across the show's three ad accounts.</p></div>
-      <div class="res w"><div><small>One phone photo</small><div class="num">65</div></div><p>orders from a single photo of a tee on a garage floor, at $17.29 an order.</p></div>
-    </div>
-    <p class="note">Totals from our own sales tracking across every ad account we've run. Client names left out on purpose.</p>
-  </div>
-</section>
-
-<section class="how" id="plan">
-  <div class="wrap how-grid">
-    <div>
-      <h2 class="disp" style="font-size:clamp(56px,7vw,112px)">Less guessing.<br><span style="color:var(--gold)">More sales.</span></h2>
-      <div class="steps">
-        <div class="step"><div class="n">01</div><div><h3>Get your free plan</h3><p>Send your Instagram. We look at your page, store and ads and send back a plan for your next drop.</p></div></div>
-        <div class="step"><div class="n">02</div><div><h3>15 minute call</h3><p>We go over the plan and your numbers. If it's not a fit, we'll say so.</p></div></div>
-        <div class="step"><div class="n">03</div><div><h3>Ads go live</h3><p>You add us to your ad account and send your photos and video. First ads go live within days.</p></div></div>
-      </div>
-    </div>
-    <form class="form plan-form" novalidate>
+    <span class="pill"><b>Free</b>An ads plan built around your next drop</span>
+    <h1 class="disp">Sell out the drop.</h1>
+    <p class="sub">We make and run the Instagram and Facebook ads for streetwear and clothing brands. One flat monthly fee. No cut of your sales.</p>
+    <div class="stage">
+      <div class="horizon" aria-hidden="true"></div>
+      <button class="vsl-frame" type="button" aria-label="Play the video" data-src="/vsl.mp4" id="watch">
+        <img src="/vsl-poster.jpg" alt="Your drop is live. Orders today: 0.">
+        <span class="vsl-play"><span class="tri"></span>Play, about 1 minute</span>
+      </button>
+      <form class="plan plan-form" id="plan-top" novalidate>
       <div class="fields">
-        <h3>Get your free ads plan</h3>
-        <p class="lead">Built around your next drop. No call needed.</p>
         <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-        <div class="field"><label for="ig">Your brand's Instagram</label><input id="ig" name="instagram" placeholder="@yourbrand" required></div>
-        <div class="field"><label for="em">Email</label><input id="em" name="email" type="email" placeholder="you@brand.com" required></div>
-        <div class="field"><label for="ra">Running ads now?</label><select id="ra" name="running_ads"><option>Not yet</option><option>Boosting posts only</option><option>Yes, under $1K a month</option><option>Yes, $1K to $5K a month</option><option>Yes, over $5K a month</option></select></div>
-        <button class="btn dark" type="submit"><span class="lbl">Send me my plan</span> <span class="ar">&rarr;</span></button>
-        <p class="msg">Free. No percentage of your sales, ever.</p>
+        <input type="hidden" name="running_ads" value="Not asked">
+        <label class="f"><span>Your brand's Instagram</span><input name="instagram" placeholder="@yourbrand" required></label>
+        <label class="f"><span>Email</span><input name="email" type="email" placeholder="you@brand.com" required></label>
+        <button class="btn solid" type="submit"><span class="lbl">Send me my plan</span></button>
+        <p class="msg">Free. Built around your next drop. No call needed.</p>
       </div>
-      <div class="done"><h3>Got it.</h3><p class="lead">Your plan is on the way to your inbox.</p></div>
+      <div class="done"><b>Got it.</b> Your plan is on the way to your inbox. Want to go over it together? <a href="https://calendly.com/treycurry26/ads-discovery" target="_blank" rel="noopener">Book a 20 minute call</a></div>
     </form>
+    </div>
+  </div>
+</section>
+
+<section class="say">
+  <div class="wrap"><p>Your shoots and your customers become the ads. They stay on, every day, and get checked every day. <span>You keep your ad account, your ad money and all of your sales.</span></p></div>
+</section>
+
+<section class="made" id="work">
+  <div class="wrap">
+    <div class="arc-box"><div class="arc">
+      <img src="/work/sempre-it-disappears.jpg" alt="An ad we made for a streetwear brand" loading="lazy" style="left:40px;top:481px;transform:rotate(-82deg)">
+      <img src="/work/hajime-live.jpg" alt="An ad we made for a streetwear brand" loading="lazy" style="left:77px;top:352px;transform:rotate(-66deg)">
+      <img src="/work/concept-casa-mare.jpg" alt="An ad we made for a streetwear brand" loading="lazy" style="left:149px;top:239px;transform:rotate(-49deg)">
+      <img src="/work/sempre-one-ingredient.jpg" alt="An ad we made for a streetwear brand" loading="lazy" style="left:250px;top:151px;transform:rotate(-33deg)">
+      <img src="/work/concept-hollow-park.jpg" alt="An ad we made for a streetwear brand" loading="lazy" style="left:372px;top:95px;transform:rotate(-16deg)">
+      <img src="/work/pardemi-ice-hero.jpg" alt="An ad we made for a streetwear brand" loading="lazy" style="left:505px;top:76px;transform:rotate(0deg)">
+      <img src="/work/concept-ore-denim.jpg" alt="An ad we made for a streetwear brand" loading="lazy" style="left:638px;top:95px;transform:rotate(16deg)">
+      <img src="/work/hajime-black-friday.jpg" alt="An ad we made for a streetwear brand" loading="lazy" style="left:760px;top:151px;transform:rotate(33deg)">
+      <img src="/work/concept-salt-hour.jpg" alt="An ad we made for a streetwear brand" loading="lazy" style="left:861px;top:239px;transform:rotate(49deg)">
+      <img src="/work/sempre-third.jpg" alt="An ad we made for a streetwear brand" loading="lazy" style="left:933px;top:352px;transform:rotate(66deg)">
+      <img src="/work/pardemi-ice-colors.jpg" alt="An ad we made for a streetwear brand" loading="lazy" style="left:970px;top:481px;transform:rotate(82deg)">
+      <div class="mid">
+        <h2 class="disp">Ads we make.</h2>
+        <p>Client work and concept pieces. Yours get built from your own shoot, your prices and your words.</p>
+        <a class="btn solid" href="#plan-top">Send me my plan</a>
+      </div>
+    </div></div>
+    <div class="mid-m">
+      <h2 class="disp">Ads we make.</h2>
+      <p>Client work and concept pieces. Yours get built from your own shoot, your prices and your words.</p>
+      <a class="btn solid" href="#plan-top">Send me my plan</a>
+    </div>
+  </div>
+</section>
+
+<section class="get" id="get">
+  <div class="wrap">
+    <h2 class="disp">What you get every month.</h2>
+    <div class="cards">
+      <div class="card"><h3>Ads made from your content</h3><p>Your shoots, fit pics and customers turned into ads. No stock templates.</p>
+        <div class="ui"><div class="sp">Sponsored</div><div class="hd">Members first.</div><div class="tx">Drop 01 opens Friday. Get on the list.</div><span class="cta">Join the list</span></div></div>
+      <div class="card"><h3>Run every day</h3><p>Budget moves to what sells cheapest. The ones that don't sell get cut.</p>
+        <div class="ui"><div class="days"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="cap">On every day, not three days at a time</div></div></div>
+      <div class="card"><h3>Every sale tracked</h3><p>Tracking set up on your store, and a report every Monday.</p>
+        <div class="ui rep"><div>Spend<u></u></div><div>Sales<u></u></div><div>Cost per sale<u></u></div><div class="cap" style="display:block;border:0;padding:0;margin-top:12px">Your Monday report, in plain numbers</div></div></div>
+    </div>
+    <div class="terms">
+      <div><b>The ad account stays yours</b><span>You add us to it. Everything Meta learns lives there, in your name.</span></div>
+      <div><b>We never hold your ad spend</b><span>It goes from your own card straight to Meta.</span></div>
+      <div><b>0% of your sales</b><span>One flat fee, no setup fee.</span></div>
+      <div><b>Month to month</b><span>Stop any time with 30 days notice.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <h2 class="disp">How it starts.</h2>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h3>Get your free plan</h3><p>Send your Instagram. We look at your page, store and ads and send back a plan for your next drop.</p></div>
+      <div class="step"><div class="n">02</div><h3>20 minute call</h3><p>We go over the plan and your numbers. If it's not a fit, we'll say so. <a href="https://calendly.com/treycurry26/ads-discovery" target="_blank" rel="noopener">Pick a time</a></p></div>
+      <div class="step"><div class="n">03</div><h3>Ads go live</h3><p>You add us to your ad account and send your photos and video. First ads go live within days.</p></div>
+    </div>
+    <form class="plan plan-form" id="plan" novalidate>
+      <div class="fields">
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <input type="hidden" name="running_ads" value="Not asked">
+        <label class="f"><span>Your brand's Instagram</span><input name="instagram" placeholder="@yourbrand" required></label>
+        <label class="f"><span>Email</span><input name="email" type="email" placeholder="you@brand.com" required></label>
+        <button class="btn solid" type="submit"><span class="lbl">Send me my plan</span></button>
+        <p class="msg">Free. Built around your next drop. No call needed.</p>
+      </div>
+      <div class="done"><b>Got it.</b> Your plan is on the way to your inbox. Want to go over it together? <a href="https://calendly.com/treycurry26/ads-discovery" target="_blank" rel="noopener">Book a 20 minute call</a></div>
+    </form>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <h2 class="disp">Straight answers.</h2>
+    <div class="qa">
+      <details open><summary>Who is this for?</summary><p>Streetwear and clothing brands with a store, either running ads already or ready to start. If you make the clothes and want someone else to run and make the ads, this is for you.</p></details>
+      <details><summary>How does pricing work?</summary><p>One flat monthly fee. No percentage of your sales, no cut of your profit. Your ad spend is separate and goes straight to Meta from your own card.</p></details>
+      <details><summary>Do you hold my ad money?</summary><p>Never. You add us to your ad account and the spend comes off your own card, so you always see and control it.</p></details>
+      <details><summary>What do I need to do?</summary><p>Add us to your ad account and send photos and video from your shoots and your customers. We make the ads from those, run them, and send you a report every Monday.</p></details>
+      <details><summary>How fast do ads go live?</summary><p>First ads are live within days of you adding us to the ad account and sending your content.</p></details>
+      <details><summary>Do I have to get on a call to get the plan?</summary><p>No. Send your Instagram and your email and the plan comes to your inbox. The 20 minute call is only if you want to walk through it together.</p></details>
+    </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <div><div class="fbrand"><img src="/brand/favicon-64.png" alt="">Averon Scale</div><p style="margin-top:16px;max-width:36ch">Meta ads for streetwear and clothing brands. Run from Houston, Texas.</p></div>
-    <div><h4>Pages</h4><ul><li><a href="/how-it-works/">How it works</a></li><li><a href="/results/">Results</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/faq/">FAQ</a></li></ul></div>
-    <div><h4>Contact</h4><ul><li><a href="mailto:hello@averonscale.com">hello@averonscale.com</a></li><li><a href="#plan">Free ads plan</a></li></ul></div>
+    <div class="foot">
+      <div><div class="brand"><img src="/brand/favicon-64.png" alt="">Averon Scale</div><p style="margin-top:12px;max-width:36ch">Meta ads for streetwear and clothing brands. Run from Houston, Texas.</p></div>
+      <ul><li><a href="mailto:hello@averonscale.com">hello@averonscale.com</a></li><li><a href="#plan-top">Free ads plan</a></li><li><a href="https://calendly.com/treycurry26/ads-discovery" target="_blank" rel="noopener">Book a call</a></li></ul>
+    </div>
     <div class="wordmark" aria-hidden="true">averon<span></span></div>
     <div class="legal"><span>&copy; 2026 Averon Scale</span><a href="/privacy.html">Privacy</a></div>
   </div>
 </footer>
 
+<a class="sticky" href="#plan-top">Get my free ads plan</a>
+
 <script>
 (function () {
-  var mb = document.querySelector(".menu-btn"), links = document.getElementById("links");
-  mb.addEventListener("click", function () { var o = links.classList.toggle("open"); mb.setAttribute("aria-expanded", o ? "true" : "false"); });
+  // the arc is drawn at 1160 px wide and scaled to the screen
+  var arc = document.querySelector(".arc"), box = document.querySelector(".arc-box");
+  function fit() { var s = Math.min(1, box.clientWidth / 1160); arc.style.transform = "scale(" + s + ")"; box.style.height = Math.round((window.innerWidth <= 600 ? 480 : 720) * s) + "px"; }
+  fit(); window.addEventListener("resize", fit);
+
+  var vf = document.querySelector(".vsl-frame");
+  vf.addEventListener("click", function () {
+    if (vf.classList.contains("playing")) return;
+    var v = document.createElement("video");
+    v.src = vf.getAttribute("data-src"); v.controls = true; v.autoplay = true; v.playsInline = true;
+    vf.appendChild(v); vf.classList.add("playing");
+  });
+
+  var sc = document.querySelector(".sticky"), forms = document.querySelectorAll(".plan-form"), seen = 0;
+  if ("IntersectionObserver" in window) {
+    var upd = function () { sc.classList.toggle("on", window.scrollY > 500 && seen === 0); };
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { seen += e.isIntersecting ? 1 : -1; }); seen = Math.max(0, seen); upd(); });
+    forms.forEach(function (fm) { io.observe(fm); });
+    window.addEventListener("scroll", upd, { passive: true });
+  }
 
   var ENDPOINT = "https://script.google.com/macros/s/AKfycby5DB3YlIlwrNe3bXu2bcZ8g4V5mltjDd8-gWjfH8ndT7OLCzyLyXo-dgZF9gMq_yrG/exec";
   var KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content"], src = {};
@@ -312,7 +342,7 @@ fbq('init','1146721501546311');fbq('track','PageView');
     KEYS.forEach(function (k) { var v = q.get(k); if (v) sessionStorage.setItem(k, v.slice(0, 80)); });
     KEYS.forEach(function (k) { src[k] = sessionStorage.getItem(k) || ""; });
   } catch (e) {}
-  document.querySelectorAll(".plan-form").forEach(function (form) {
+  forms.forEach(function (form) {
     var btn = form.querySelector("button"), lbl = btn.querySelector(".lbl"), msg = form.querySelector(".msg");
     form.addEventListener("submit", async function (e) {
       e.preventDefault();
@@ -328,8 +358,8 @@ fbq('init','1146721501546311');fbq('track','PageView');
       if (ok) { form.classList.add("sent"); if (window.fbq) fbq("track", "Lead"); }
       else {
         btn.disabled = false; lbl.textContent = "Send me my plan";
-        var body = encodeURIComponent("Brand Instagram: " + ig + "\nRunning ads: " + form.running_ads.value);
-        msg.innerHTML = 'That didn\'t go through. <a href="mailto:hello@averonscale.com?subject=Free%20ads%20plan&body=' + body + '" style="text-decoration:underline;font-weight:700">Send it by email instead</a>, it\'s already filled in.';
+        var body = encodeURIComponent("Brand Instagram: " + ig);
+        msg.innerHTML = 'That did not go through. <a href="mailto:hello@averonscale.com?subject=Free%20ads%20plan&body=' + body + '">Send it by email instead</a>, it is already filled in.';
       }
     });
   });
