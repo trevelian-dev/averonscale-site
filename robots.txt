@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /ad-assets/
+
+Sitemap: https://averonscale.com/sitemap.xml

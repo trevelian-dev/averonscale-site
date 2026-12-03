@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booking system for pool builders | Averon Scale</title>
+<meta name="description" content="Answer every new pool lead in seconds, learn the backyard and the timeline, and book the design consultation on your calendar. Built for pool builders.">
+<link rel="canonical" href="https://averonscale.com/pools/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://averonscale.com/pools/">
+<meta property="og:site_name" content="Averon Scale">
+<meta property="og:title" content="Booking system for pool builders | Averon Scale">
+<meta property="og:description" content="Answer every new pool lead in seconds, learn the backyard and the timeline, and book the design consultation on your calendar. Built for pool builders.">
+<meta property="og:image" content="https://averonscale.com/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08090a">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08090a;--bg2:#0f1011;--card:#121314;--ln:rgba(255,255,255,.08);--ln2:rgba(255,255,255,.14);--t1:#f7f8f8;--t2:#d0d6e0;--t3:#8a8f98;--t4:#62666d;
+  --ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--t1);font:400 15px/1.6 var(--ui);-webkit-font-smoothing:antialiased;overflow-x:hidden;font-feature-settings:"cv11","ss01"}
+a{color:inherit;text-decoration:none}
+.w{max-width:1100px;margin:0 auto;padding:0 32px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.b{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;border-radius:999px;font:510 14px var(--ui);border:0;cursor:pointer;white-space:nowrap}
+.b-w{background:var(--t1);color:#08090a}.b-w:hover{background:#fff}
+.b-d{background:#1d1e20;color:var(--t1);box-shadow:inset 0 0 0 1px var(--ln)}.b-d:hover{background:#26272a}
+.b[disabled]{opacity:.6;cursor:wait}
+.lk{color:var(--t3);font:500 14px var(--ui)}.lk:hover{color:var(--t1)}
+.nav{position:sticky;top:0;z-index:40;background:rgba(8,9,10,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.nav .w{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1200px}
+.brand{display:flex;align-items:center;gap:9px;font:600 15px var(--ui);letter-spacing:-.01em}
+.brand img{width:22px;height:22px;border-radius:5px;filter:grayscale(1)}
+.links{display:flex;gap:26px}.links a{color:var(--t3);font:500 13.5px var(--ui)}.links a:hover{color:var(--t1)}
+.nav .r{display:flex;align-items:center;gap:16px}.nav .b{height:32px;padding:0 13px;font-size:13px}
+.crumb{font:400 12px var(--mono);color:var(--t4);letter-spacing:.03em}.crumb a:hover{color:var(--t2)}
+.hero{padding:96px 0 0}
+.hero h1{font:530 clamp(38px,5vw,60px)/1.06 var(--ui);letter-spacing:-.022em;max-width:20ch;margin-top:18px}
+.hero .sub{color:var(--t3);font-size:17px;max-width:58ch;margin-top:22px}
+.hero .ctas{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
+.sec{padding:120px 0 0}
+.sec h2{font:530 clamp(28px,3.2vw,40px)/1.1 var(--ui);letter-spacing:-.02em;max-width:24ch}
+.sec .lead2{color:var(--t2);font-size:17px;line-height:1.55;max-width:60ch;margin-top:16px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px;border-top:1px solid var(--ln)}
+.three div{padding:24px 28px 0 0;border-right:1px solid var(--ln);margin-right:28px}
+.three div:last-child{border-right:0;margin-right:0}
+.three .k{font:400 11px var(--mono);color:var(--t4)}
+.three h3{font:560 16px var(--ui);margin-top:12px}
+.three p{color:var(--t3);font-size:14.5px;margin-top:6px}
+.split{display:grid;grid-template-columns:340px 1fr;gap:56px;align-items:start;margin-top:48px}
+.convo{border-radius:22px;overflow:hidden;background:#f4f6f9;box-shadow:0 0 0 1px var(--ln2),0 30px 70px rgba(0,0,0,.6)}
+.convo .hd{height:58px;background:#1f3350;color:#f4f7fb;display:flex;align-items:center;gap:9px;padding:0 13px}
+.convo .av{width:32px;height:32px;border-radius:50%;background:#f2b705;color:#1a1400;font:800 12px var(--ui);display:flex;align-items:center;justify-content:center;flex:none}
+.convo .nm{font:700 13px var(--ui);line-height:1.15}
+.convo .stl{font:500 10.5px var(--ui);color:#b9c6d8}
+.convo .tm{margin-left:auto;font:600 11.5px var(--ui);color:#b9c6d8}
+.convo .msgs{display:flex;flex-direction:column;gap:7px;padding:12px 10px 14px}
+.convo .m{max-width:85%;font:500 13px/1.4 var(--ui);padding:8px 11px;border-radius:13px;color:#101a29}
+.convo .bot{align-self:flex-start;background:#fff;border:1px solid #dfe5ec;border-bottom-left-radius:4px}
+.convo .me{align-self:flex-end;background:#1f3350;color:#f4f7fb;border-bottom-right-radius:4px}
+.convo .chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.convo .chip2{font:600 11px var(--ui);padding:4px 8px;border-radius:20px;border:1.5px solid #1f3350;color:#1f3350;background:#fff}
+.convo .chip2.on{background:#f2b705;border-color:#f2b705;color:#1a1400}
+.convo .bk{margin:0 10px 12px;border-radius:11px;background:#f2b705;color:#1a1400;padding:10px 12px;font:700 15px var(--ui)}
+.convo .bk small{display:block;font:600 10.5px var(--ui);opacity:.75}
+.note{font:400 12px var(--ui);color:var(--t4);margin-top:14px}
+.lists{display:grid;gap:36px}
+.lists h3{font:560 15px var(--ui);color:var(--t1);padding-bottom:12px;border-bottom:1px solid var(--ln)}
+.lists ul{list-style:none}
+.lists li{color:var(--t2);font-size:15px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.lists li b{font-weight:560;color:var(--t1)}
+.prose{max-width:68ch;margin-top:28px}
+.prose p{color:var(--t2);font-size:16.5px;line-height:1.7;margin-top:18px}
+.prose h3{font:560 19px var(--ui);margin-top:40px;color:var(--t1)}
+.prose ul,.prose ol{margin:14px 0 0 20px;color:var(--t2);font-size:16.5px;line-height:1.7}
+.prose li{margin-top:8px}
+.prose a,.lead2 a,.qa p a{text-decoration:underline;text-underline-offset:3px;color:var(--t1)}
+.prose .src{font-size:13.5px;color:var(--t3);border-left:2px solid var(--ln2);padding-left:14px;margin-top:22px}
+table.cmp{width:100%;border-collapse:collapse;margin-top:28px;font-size:14.5px}
+table.cmp th,table.cmp td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid var(--ln);vertical-align:top}
+table.cmp th{font:500 13px var(--ui);color:var(--t4)}
+table.cmp td{color:var(--t2)}table.cmp td:first-child{color:var(--t1);font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px}
+.card{display:block;border-radius:12px;background:var(--card);box-shadow:0 0 0 1px var(--ln);padding:20px;transition:box-shadow .15s}
+.card:hover{box-shadow:0 0 0 1px var(--ln2)}
+.card .k{font:400 11px var(--mono);color:var(--t4)}
+.card h3{font:560 16px var(--ui);margin-top:10px}
+.card p{color:var(--t3);font-size:14px;margin-top:6px}
+.faq{display:grid;grid-template-columns:1fr 1.4fr;gap:40px}
+.qa{border-top:1px solid var(--ln)}
+.qa details{border-bottom:1px solid var(--ln)}
+.qa summary{list-style:none;cursor:pointer;padding:18px 36px 18px 0;font:500 15.5px var(--ui);position:relative}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";position:absolute;right:4px;top:15px;font:400 20px var(--ui);color:var(--t4)}
+.qa details[open] summary::after{content:"\2013"}
+.qa p{padding:0 0 20px;color:var(--t3);max-width:60ch}
+.close{padding:160px 0 130px;text-align:center}
+.close h2{font:530 clamp(32px,4.2vw,50px)/1.08 var(--ui);letter-spacing:-.022em}
+.close h2 span{color:var(--t3)}
+.lead{max-width:620px;margin:38px auto 0}
+.lead-row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
+.lead input{height:40px;border-radius:999px;border:0;background:#141516;box-shadow:inset 0 0 0 1px var(--ln2);padding:0 16px;font:500 14px var(--ui);color:var(--t1);outline:none;width:100%}
+.lead input::placeholder{color:var(--t4)}
+.lead input:focus{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.lead .msg{margin-top:14px;font-size:13px;color:var(--t4)}
+.lead .msg a{text-decoration:underline;color:var(--t2)}
+.lead .done{display:none;font-size:14.5px;color:var(--t2)}
+.lead .done a{text-decoration:underline;color:var(--t1)}
+.lead.sent .lead-in{display:none}.lead.sent .done{display:block}
+.close .alt{margin-top:22px}
+footer{border-top:1px solid var(--ln);padding:56px 0 40px}
+.fgrid{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:30px}
+.fgrid h4{font:500 13px var(--ui);color:var(--t1);margin-bottom:14px}
+.fgrid a:not(.brand),.fgrid span{display:block;font:400 13px var(--ui);color:var(--t3);margin-bottom:9px}
+.fgrid a:hover{color:var(--t1)}
+.legal{margin-top:50px;font:400 12px var(--ui);color:var(--t4);display:flex;gap:20px}
+.sticky{display:none}
+@media (max-width:980px){
+  .links{display:none}
+  .three,.cards{grid-template-columns:1fr}
+  .three div{border-right:0;margin-right:0;border-bottom:1px solid var(--ln);padding-bottom:20px}
+  .split,.faq{grid-template-columns:1fr}
+  .split .convo{max-width:340px}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .w{padding:0 20px}
+  .nav .lk{display:none}
+  .hero{padding-top:64px}
+  .sec{padding-top:90px}
+  .lead-row{grid-template-columns:1fr}
+  .close{padding:110px 0 100px}
+  table.cmp{font-size:13.5px}
+  .sticky{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;height:46px;border-radius:999px;background:var(--t1);color:#08090a;align-items:center;justify-content:center;font:560 14px var(--ui);box-shadow:0 10px 30px rgba(0,0,0,.5);transform:translateY(80px);transition:transform .25s}
+  .sticky.on{transform:none}
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Averon Scale", "item": "https://averonscale.com/"}, {"@type": "ListItem", "position": 2, "name": "Pool builders", "item": "https://averonscale.com/pools/"}]}, {"@type": "Service", "name": "Lead answering and booking system for pool builders", "serviceType": "Lead response and appointment booking", "provider": {"@id": "https://averonscale.com/#org"}, "areaServed": {"@type": "Country", "name": "United States"}, "audience": {"@type": "BusinessAudience", "name": "Pool builders"}, "url": "https://averonscale.com/pools/"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can it answer financing questions?", "acceptedAnswer": {"@type": "Answer", "text": "Only from the facts you give it, like whether you offer financing and who to talk to. It never quotes rates or payments, and it passes the details to your team."}}, {"@type": "Question", "name": "What about the slow months?", "acceptedAnswer": {"@type": "Answer", "text": "It keeps answering and following up, so the families who start planning early are already on your calendar when the season starts."}}, {"@type": "Question", "name": "Can it follow up after the design visit?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Follow-up runs by email and text on a schedule you set, until there's a yes or a no."}}, {"@type": "Question", "name": "Does it answer phone calls?", "acceptedAnswer": {"@type": "Answer", "text": "No. It answers your website, ad forms and Instagram messages. Calls still ring your phone. Here's how the two fit together."}}]}]}</script>
+<!-- Meta Pixel: Averon Scale -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1146721501546311');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1146721501546311&amp;ev=PageView&amp;noscript=1"></noscript>
+</head>
+<body>
+<nav class="nav" id="nav"><div class="w">
+  <a class="brand" href="/"><img src="/brand/favicon-64.png" alt="">Averon Scale</a>
+  <div class="links"><a href="/#answer">How it works</a><a href="/roofing/">Trades</a><a href="/guides/">Guides</a><a href="/#builds">Builds</a></div>
+  <div class="r"><a class="lk" href="/brands/">Clothing brands</a><a class="b b-w" href="#start">See it on your site</a></div>
+</div></nav>
+<main>
+<header class="hero"><div class="w">
+  <div class="crumb"><a href="/">Averon Scale</a> / Pool builders</div>
+  <h1>Pool leads answered and booked in seconds</h1>
+  <p class="sub">A new pool is planned for months and decided in a few weeks. When a family reaches out, the booking system answers in seconds, learns the backyard and the timeline, and books the design consultation.</p>
+  <div class="ctas"><a class="b b-w" href="#start">See it on your site</a><a class="b b-d" href="#example">See an example</a></div>
+</div></header>
+
+<section class="sec"><div class="w">
+  <h2>Where pool jobs get lost</h2>
+  <div class="three"><div><span class="k">01</span><h3>Requests come in waves</h3><p>Families planning to swim by summer tend to reach out in the same few months, right when your designers are busiest.</p></div><div><span class="k">02</span><h3>Questions nobody answers</h3><p>HOA rules, financing, how long a build takes. A family that can't get a simple answer keeps looking.</p></div><div><span class="k">03</span><h3>"Just getting prices" gets ignored</h3><p>A form that says it's early still deserves an answer and a visit. Those families build too.</p></div></div>
+</div></section>
+
+<section class="sec" id="example"><div class="w">
+  <h2>What a lead sees at night</h2>
+  <p class="lead2">The chat on your site answers from your own services, area and hours, asks the questions your office would ask, and offers real open times on your calendar.</p>
+  <div class="split">
+    <div><div class="convo" role="img" aria-label="Example conversation with Cypress Creek Pools"><div class="hd"><div class="av">CC</div><div><div class="nm">Cypress Creek Pools</div><div class="stl">Replies in seconds</div></div><div class="tm">9:40 PM</div></div>
+<div class="msgs"><div class="m bot">Hi, thanks for reaching Cypress Creek Pools. Are you thinking about a new pool or work on one you have?</div><div class="m me">New pool. We'd like to swim by summer</div><div class="m bot">Great. Do you know roughly how big the backyard is, and is there an HOA?</div><div class="m me">About 60 by 40. Yes, HOA</div><div class="m bot">Thanks. What city is the home in?</div><div class="m me">Cypress</div><div class="m bot">Cypress is in our area. A designer can come out, measure and talk through options. Open times:<div class="chips"><span class="chip2 on">Sat 10:00 AM</span><span class="chip2">Sat 2:00 PM</span><span class="chip2">Mon 4:00 PM</span></div></div><div class="m me">Sat 10 AM</div></div><div class="bk"><small>Free design consultation</small>Saturday, 10:00 AM</div></div>
+<p class="note">Example with a made-up company. Yours runs on your own services, area and calendar.</p></div>
+    <div class="lists">
+      <div><h3>What it asks</h3><ul><li>New pool, remodel or service</li><li>Rough backyard size and whether there's an HOA</li><li>When they hope to swim</li><li>Where the home is, checked against your area</li><li>A time for the consultation</li></ul></div>
+      <div><h3>What it never does</h3><ul><li>Quote a price or a monthly payment</li><li>Promise HOA or permit approval</li><li>Promise a build date</li><li>Guess. When it isn't sure, it hands the lead to you</li></ul></div>
+      <p class="lead2" style="margin-top:0">Questions it can't answer from your facts, like a specific financing case, go to you with the whole conversation attached.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="w">
+  <h2>Then every lead gets followed up</h2>
+  <p class="lead2">Every conversation lands in one inbox with your website, ad and Instagram leads, tagged by stage. Leads who don't book get followed up by email and text on a schedule until there's a yes or a no. <a href="/#inbox">See the inbox</a>.</p>
+  <div class="three">
+    <div><span class="k">01</span><h3>Answers in seconds</h3><p>Day or night, from the facts you give it.</p></div>
+    <div><span class="k">02</span><h3>Books the visit</h3><p>Only into the open times you set.</p></div>
+    <div><span class="k">03</span><h3>Follows up</h3><p>Until a yes or a no, and hands off to you when it should.</p></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="w faq"><h2>Questions from pool builders</h2><div class="qa"><details><summary>Can it answer financing questions?</summary><p>Only from the facts you give it, like whether you offer financing and who to talk to. It never quotes rates or payments, and it passes the details to your team.</p></details><details><summary>What about the slow months?</summary><p>It keeps answering and following up, so the families who start planning early are already on your calendar when the season starts.</p></details><details><summary>Can it follow up after the design visit?</summary><p>Yes. Follow-up runs by email and text on a schedule you set, until there's a yes or a no.</p></details><details><summary>Does it answer phone calls?</summary><p>No. It answers your website, ad forms and Instagram messages. Calls still ring your phone. <a href="/guides/answering-service-vs-booking-system/">Here's how the two fit together</a>.</p></details></div></div></section>
+
+<section class="sec"><div class="w">
+  <h2>Worth reading</h2>
+  <div class="cards">
+    <a class="card" href="/guides/speed-to-lead/"><span class="k">GUIDE</span><h3>Speed to lead</h3><p>What the research says about answering fast, and how to time your own.</p></a>
+    <a class="card" href="/guides/after-hours-leads/"><span class="k">GUIDE</span><h3>After-hours leads</h3><p>Why night leads go to the next company, and what to do about it.</p></a>
+    <a class="card" href="/#builds"><span class="k">FLAGSHIP</span><h3>Averon OS</h3><p>The whole business in one system: leads, CRM, jobs, estimates, staff and reporting.</p></a>
+  </div>
+</div></section>
+
+<section class="close" id="start"><div class="w">
+  <h2>Stop losing jobs after hours.<br><span>See what it would say on your site.</span></h2>
+  <form class="lead plan-form" id="plan-top" novalidate>
+  <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+  <input type="hidden" name="running_ads" value="Service business">
+  <div class="lead-in">
+    <div class="lead-row">
+      <input name="site" placeholder="Your website" aria-label="Your website" required>
+      <input name="email" type="email" placeholder="Email" aria-label="Email" required>
+      <button class="b b-w" type="submit"><span class="lbl">Show me</span></button>
+    </div>
+    <p class="msg">Free. We look at your site and send back what it would answer and book.</p>
+  </div>
+  <div class="done">Got it. We're looking at your site now and will send it to your inbox. <a href="https://calendly.com/treycurry26/ads-discovery" target="_blank" rel="noopener">Book a 15 minute call</a> to walk through it.</div>
+</form>
+  <div class="alt"><a class="lk" href="https://calendly.com/treycurry26/ads-discovery" target="_blank" rel="noopener">Or book a 15 minute call &rarr;</a></div>
+</div></section>
+</main>
+<footer><div class="w">
+  <div class="fgrid">
+    <div><a class="brand" href="/" style="color:var(--t1)"><img src="/brand/favicon-64.png" alt="">Averon Scale</a><span style="margin-top:12px;max-width:30ch">Custom business systems and ads for home service companies. Houston, Texas.</span></div>
+    <div><h4>System</h4><a href="/#answer">Answer and book</a><a href="/#inbox">Lead inbox</a><a href="/#office">Back office</a><a href="/#ads">Ads</a></div>
+    <div><h4>Trades</h4><a href="/roofing/">Roofing</a><a href="/hvac/">HVAC</a><a href="/plumbing/">Plumbing</a><a href="/remodeling/">Remodeling</a><a href="/pools/">Pool builders</a><a href="/houston/">Houston</a></div>
+    <div><h4>Guides</h4><a href="/guides/speed-to-lead/">Speed to lead</a><a href="/guides/answering-service-vs-booking-system/">Answering service or booking system</a><a href="/guides/after-hours-leads/">After-hours leads</a><a href="/guides/">All guides</a></div>
+    <div><h4>Company</h4><a href="/#builds">Builds</a><a href="/#faq">Questions</a><a href="/brands/">Clothing brands</a><a href="mailto:hello@averonscale.com">hello@averonscale.com</a><a href="https://calendly.com/treycurry26/ads-discovery" target="_blank" rel="noopener">Book a call</a></div>
+  </div>
+  <div class="legal"><span>&copy; 2026 Averon Scale</span><a href="/privacy.html">Privacy</a></div>
+</div></footer>
+<a class="sticky" href="#start">See it on your site</a>
+<script>
+(function () {
+  // sticky button on phones until the form is on screen
+  var sc = document.querySelector(".sticky"), forms = document.querySelectorAll(".plan-form"), seen = 0;
+  if ("IntersectionObserver" in window) {
+    var upd = function () { sc.classList.toggle("on", scrollY > 600 && seen === 0); };
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { seen += e.isIntersecting ? 1 : -1; }); seen = Math.max(0, seen); upd(); });
+    forms.forEach(function (f) { io.observe(f); });
+    addEventListener("scroll", upd, { passive: true });
+  }
+
+  // form: posts to the Averon plan-request script (the website goes in its first column)
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycby5DB3YlIlwrNe3bXu2bcZ8g4V5mltjDd8-gWjfH8ndT7OLCzyLyXo-dgZF9gMq_yrG/exec";
+  var KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content"], src = {};
+  try { var q = new URLSearchParams(location.search); KEYS.forEach(function (k) { var v = q.get(k); if (v) sessionStorage.setItem(k, v.slice(0, 80)); }); KEYS.forEach(function (k) { src[k] = sessionStorage.getItem(k) || ""; }); } catch (e) {}
+  forms.forEach(function (form) {
+    var btn = form.querySelector("button"), lbl = btn.querySelector(".lbl"), msg = form.querySelector(".msg");
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var site = form.site.value.trim().replace(/^https?:\/\//i, "").replace(/\/.*$/, ""), em = form.email.value.trim();
+      if (!/\.[a-z]{2,}$/i.test(site) || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { msg.textContent = "Add your website and a working email."; return; }
+      var data = new URLSearchParams(new FormData(form));
+      data.set("instagram", site);
+      data.append("page", location.pathname);
+      data.append("source", src.utm_source || "direct");
+      data.append("campaign", [src.utm_medium, src.utm_campaign, src.utm_content].filter(Boolean).join(" / ") || "none");
+      btn.disabled = true; lbl.textContent = "Sending...";
+      var ok = false;
+      try { var r = await fetch(ENDPOINT, { method: "POST", body: data }); var j = await r.json(); ok = r.ok && j.success === true; } catch (err) {}
+      if (ok) { form.classList.add("sent"); if (window.fbq) fbq("track", "Lead"); }
+      else { btn.disabled = false; lbl.textContent = "Show me"; msg.innerHTML = 'That did not go through. Email <a href="mailto:hello@averonscale.com?subject=See%20it%20on%20my%20site&body=My%20website%3A%20' + encodeURIComponent(site) + '">hello@averonscale.com</a> with your website and we will send it.'; }
+    });
+  });
+})();
+</script>
+<!-- Averon site chat window (2026-12-02). Talks to the averon-chat Worker. If the Worker can't answer (no key yet,
+     down, rate limited), it switches to a short form that saves website + email to the same sheet as the site form. -->
+<style>
+.ac-btn{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 14px;border-radius:999px;border:0;cursor:pointer;background:var(--t1,#f7f8f8);color:#08090a;font:560 14px Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.ac-btn svg{width:18px;height:18px}
+.ac-btn.hide{display:none}
+.ac-p{position:fixed;right:20px;bottom:20px;z-index:61;width:370px;height:min(560px,calc(100vh - 40px));display:none;flex-direction:column;border-radius:16px;overflow:hidden;background:#0f1011;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 30px 80px rgba(0,0,0,.6);font:400 14px/1.45 Inter,system-ui,sans-serif;color:#f7f8f8}
+.ac-p.on{display:flex}
+.ac-hd{display:flex;align-items:center;gap:10px;padding:14px 14px 12px;border-bottom:1px solid rgba(255,255,255,.08)}
+.ac-hd img{width:26px;height:26px;border-radius:6px;filter:grayscale(1)}
+.ac-hd b{display:block;font:600 14px Inter,sans-serif}
+.ac-hd span{display:block;font:400 12px Inter,sans-serif;color:#8a8f98}
+.ac-x{margin-left:auto;width:30px;height:30px;border-radius:8px;border:0;background:transparent;color:#8a8f98;font:400 20px/1 Inter,sans-serif;cursor:pointer}
+.ac-x:hover{background:#1d1e20;color:#f7f8f8}
+.ac-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.ac-m{max-width:86%;padding:9px 12px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word}
+.ac-m a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.ac-bot{align-self:flex-start;background:#1a1b1d;border-bottom-left-radius:4px}
+.ac-me{align-self:flex-end;background:#f7f8f8;color:#08090a;border-bottom-right-radius:4px}
+.ac-dots{align-self:flex-start;background:#1a1b1d;border-radius:14px;padding:12px 14px;display:flex;gap:5px}
+.ac-dots i{width:6px;height:6px;border-radius:50%;background:#8a8f98;animation:acb 1s infinite}
+.ac-dots i:nth-child(2){animation-delay:.15s}.ac-dots i:nth-child(3){animation-delay:.3s}
+@keyframes acb{0%,60%,100%{opacity:.3}30%{opacity:1}}
+.ac-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ac-chip{height:30px;padding:0 11px;border-radius:999px;border:0;background:#1d1e20;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:#d0d6e0;font:500 12.5px Inter,sans-serif;cursor:pointer}
+.ac-chip:hover{color:#f7f8f8;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.ac-in{display:flex;gap:8px;padding:10px;border-top:1px solid rgba(255,255,255,.08)}
+.ac-in input{flex:1;min-width:0;height:40px;border-radius:999px;border:0;background:#141516;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);padding:0 14px;color:#f7f8f8;font:500 14px Inter,sans-serif;outline:none}
+.ac-in input:focus{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.ac-in button{height:40px;padding:0 14px;border-radius:999px;border:0;background:#f7f8f8;color:#08090a;font:560 13px Inter,sans-serif;cursor:pointer}
+.ac-in button[disabled]{opacity:.5;cursor:wait}
+.ac-ft{padding:0 12px 10px;font:400 11px Inter,sans-serif;color:#62666d;text-align:center}
+.ac-form{display:grid;gap:6px;margin-top:4px}
+.ac-form input{height:36px;border-radius:10px;border:0;background:#141516;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);padding:0 12px;color:#f7f8f8;font:500 13px Inter,sans-serif;outline:none}
+.ac-form button{height:36px;border-radius:999px;border:0;background:#f7f8f8;color:#08090a;font:560 13px Inter,sans-serif;cursor:pointer}
+@media (max-width:600px){
+  .ac-btn{bottom:68px;right:12px}
+  .ac-p{right:0;bottom:0;width:100%;height:100%;border-radius:0}
+}
+</style>
+<button class="ac-btn" id="ac-btn" type="button" aria-label="Open chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Ask us anything</button>
+<div class="ac-p" id="ac-p" role="dialog" aria-label="Chat with Averon Scale">
+  <div class="ac-hd"><img src="/brand/favicon-64.png" alt=""><div><b>Averon Scale</b><span>Usually answers in seconds</span></div><button class="ac-x" id="ac-x" type="button" aria-label="Close chat">&times;</button></div>
+  <div class="ac-log" id="ac-log" aria-live="polite"></div>
+  <form class="ac-in" id="ac-in" autocomplete="off"><input id="ac-t" maxlength="1200" placeholder="Type a message" aria-label="Message"><button type="submit">Send</button></form>
+  <div class="ac-ft">An assistant answers here. It never quotes prices.</div>
+</div>
+<script>
+(function () {
+  var API = "https://averon-chat.ryan-d68.workers.dev/chat", FORM = "https://script.google.com/macros/s/AKfycby5DB3YlIlwrNe3bXu2bcZ8g4V5mltjDd8-gWjfH8ndT7OLCzyLyXo-dgZF9gMq_yrG/exec",
+      CAL = "https://calendly.com/treycurry26/ads-discovery", KEY = "averon-chat-v1",
+      HELLO = "Hi, I'm Averon's assistant, the same kind we build for our clients. What kind of company do you run?",
+      TRADES = ["Roofing", "HVAC", "Plumbing", "Remodeling", "Pools", "Something else"];
+  var btn = document.getElementById("ac-btn"), p = document.getElementById("ac-p"), log = document.getElementById("ac-log"),
+      form = document.getElementById("ac-in"), box = document.getElementById("ac-t"), send = form.querySelector("button");
+  var hist = [], busy = false, offline = false;
+  try { hist = JSON.parse(sessionStorage.getItem(KEY) || "[]"); if (!Array.isArray(hist)) hist = []; } catch (e) { hist = []; }
+  function store() { try { sessionStorage.setItem(KEY, JSON.stringify(hist.slice(-24))); } catch (e) {} }
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function linkify(s) { return esc(s).replace(/(https?:\/\/[^\s)]+[^\s).,])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/([\w.+-]+@[\w-]+\.[\w.]+[a-z])/gi, '<a href="mailto:$1">$1</a>'); }
+  function add(who, text) { var d = document.createElement("div"); d.className = "ac-m " + (who === "user" ? "ac-me" : "ac-bot"); d.innerHTML = linkify(text); log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
+  function chips() {
+    var c = document.createElement("div"); c.className = "ac-chips";
+    TRADES.forEach(function (t) { var b = document.createElement("button"); b.type = "button"; b.className = "ac-chip"; b.textContent = t; b.onclick = function () { c.remove(); talk(t); }; c.appendChild(b); });
+    log.appendChild(c);
+  }
+  function render() { log.innerHTML = ""; add("bot", HELLO); hist.forEach(function (m) { add(m.role, m.content); }); if (!hist.length) chips(); }
+  function fallback() {
+    if (offline) return; offline = true;
+    add("bot", "I can't answer live right now. Leave your website and email and we'll look at your site and send back what it would answer and book. Or book a 15 minute call: " + CAL);
+    var f = document.createElement("form"); f.className = "ac-form";
+    f.innerHTML = '<input name="site" placeholder="Your website" aria-label="Your website"><input name="email" type="email" placeholder="Email" aria-label="Email"><button type="submit">Send it to me</button>';
+    f.onsubmit = function (e) {
+      e.preventDefault();
+      var site = f.site.value.trim().replace(/^https?:\/\//i, "").replace(/\/.*$/, ""), em = f.email.value.trim();
+      if (!/\.[a-z]{2,}$/i.test(site) || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { f.querySelector("button").textContent = "Add a website and email"; return; }
+      var d = new URLSearchParams({ website: "", running_ads: "Service business (site chat)", site: site, instagram: site, email: em, page: location.pathname, source: "site-chat", campaign: hist.filter(function (m) { return m.role === "user"; }).map(function (m) { return m.content; }).join(" / ").slice(0, 300) });
+      f.querySelector("button").disabled = true;
+      fetch(FORM, { method: "POST", body: d }).then(function (r) { return r.json(); }).then(function (j) {
+        f.remove(); add("bot", j && j.success ? "Got it. We'll look at your site and send it to your inbox." : "That did not go through. Email hello@averonscale.com with your website and we'll send it.");
+        if (j && j.success && window.fbq) fbq("track", "Lead");
+      }).catch(function () { f.remove(); add("bot", "That did not go through. Email hello@averonscale.com with your website and we'll send it."); });
+    };
+    log.appendChild(f); log.scrollTop = log.scrollHeight;
+  }
+  function talk(text) {
+    text = (text || "").trim(); if (!text || busy) return;
+    if (offline) { add("user", text); hist.push({ role: "user", content: text }); store(); return; }
+    var c = log.querySelector(".ac-chips"); if (c) c.remove();
+    add("user", text); hist.push({ role: "user", content: text }); store();
+    busy = true; send.disabled = true;
+    var dots = document.createElement("div"); dots.className = "ac-dots"; dots.innerHTML = "<i></i><i></i><i></i>"; log.appendChild(dots); log.scrollTop = log.scrollHeight;
+    var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 30000);
+    fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: (function (h) { while (h.length && h[0].role !== "user") h = h.slice(1); return h; })(hist.slice(-23)), page: location.pathname }), signal: ctl.signal })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (j) {
+        if (!j || !j.reply) throw 0;
+        add("bot", j.reply); hist.push({ role: "assistant", content: j.reply }); store();
+        if (j.saved && window.fbq) fbq("track", "Lead");
+      })
+      .catch(function () { hist.pop(); store(); fallback(); })
+      .then(function () { clearTimeout(timer); dots.remove(); busy = false; send.disabled = false; });
+  }
+  btn.onclick = function () { p.classList.add("on"); btn.classList.add("hide"); if (!log.childElementCount) render(); setTimeout(function () { box.focus(); }, 50); };
+  document.getElementById("ac-x").onclick = function () { p.classList.remove("on"); btn.classList.remove("hide"); };
+  form.onsubmit = function (e) { e.preventDefault(); var t = box.value; box.value = ""; talk(t); };
+})();
+</script>
+
+</body>
+</html>

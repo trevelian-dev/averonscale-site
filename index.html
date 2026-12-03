@@ -3,11 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Averon Scale | The booking system for home service companies</title>
-<meta name="description" content="Averon Scale builds the system that answers every lead in seconds, books the estimate on your calendar and follows up, and runs the ads that keep it full.">
-<meta property="og:title" content="Averon Scale | The booking system for home service companies">
-<meta property="og:description" content="Every lead answered in seconds. Every estimate on your calendar. Every lead followed up.">
-<meta property="og:image" content="https://averonscale.com/og.png">
+<title>Averon Scale | Custom business systems for home service companies</title>
+<meta name="description" content="Averon Scale builds one connected system for home service companies: leads answered and booked in seconds, a website that converts, and the CRM and back office your team runs on.">
+<meta property="og:title" content="Averon Scale | Custom business systems for home service companies">
+<meta property="og:description" content="Leads answered and booked in seconds, a site that converts, and the back office your team runs on. One connected system, built around your business.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://averonscale.com/">
+<meta property="og:site_name" content="Averon Scale">
+<meta property="og:image" content="https://averonscale.com/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://averonscale.com/">
 <meta name="theme-color" content="#08090a">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -47,7 +53,7 @@ img{display:block;max-width:100%}
 .hero h1{font:530 clamp(40px,5.4vw,64px)/1.06 var(--ui);letter-spacing:-.022em;max-width:20ch}
 .hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:22px}
 .hero .sub{color:var(--t3);font-size:16px;max-width:52ch}
-.hero .ctas{display:flex;gap:10px;margin-top:30px}
+.hero .ctas{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
 .shot{position:relative;margin:72px auto 0;max-width:1200px;padding:0 32px}
 .shot::before{content:"";position:absolute;left:4%;right:4%;bottom:-40px;height:60%;background:radial-gradient(60% 80% at 50% 100%,rgba(255,255,255,.16),transparent 70%);filter:blur(30px);z-index:0}
 .frame{position:relative;z-index:1;border-radius:12px;overflow:hidden;background:#0d0e0f;box-shadow:0 0 0 1px var(--ln2),0 30px 80px rgba(0,0,0,.6)}
@@ -164,7 +170,29 @@ img{display:block;max-width:100%}
 .bd p{color:var(--t3);font-size:14.5px;margin-top:6px;max-width:34ch}
 .bd ul{list-style:none;margin-top:16px}
 .bd li{font:500 13.5px var(--ui);color:var(--t2);padding:6px 0;border-top:1px solid var(--ln)}
-.terms{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:40px;font:500 13.5px var(--ui);color:var(--t3)}
+.flag{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;margin-top:56px;padding:32px;border-radius:14px;background:var(--bg2);box-shadow:0 0 0 1px var(--ln2)}
+.flag .k,.assure .k{font:400 11px var(--mono);color:var(--t4)}
+.flag h3{font:560 28px var(--ui);letter-spacing:-.015em;margin-top:10px}
+.flag .big{font:500 18px/1.4 var(--ui);color:var(--t2);margin-top:8px}
+.flag p{color:var(--t3);font-size:14.5px;margin-top:12px;max-width:44ch}
+.flag ul{list-style:none}
+.flag li{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--ln);font:500 14px var(--ui);color:var(--t2)}
+.flag li:first-child{border-top:0}
+.flag li b{font-weight:500;color:var(--t4);font-size:13px}
+.line2{grid-template-columns:repeat(2,1fr);margin-top:48px}
+.assure{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;margin-top:56px;padding-top:28px;border-top:1px solid var(--ln)}
+.assure p{color:var(--t2);font-size:16px;margin-top:10px;max-width:54ch}
+.assure ul{list-style:none}
+.assure li{font:500 14px var(--ui);color:var(--t2);padding:9px 0;border-bottom:1px solid var(--ln)}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:56px}
+.cin,.cout{border-radius:12px;background:var(--bg2);box-shadow:0 0 0 1px var(--ln);padding:24px}
+.cin label{display:block;font:500 13px var(--ui);color:var(--t3);margin-top:16px}
+.cin label:first-child{margin-top:0}
+.cin input{display:block;width:100%;margin-top:6px;height:40px;border-radius:8px;border:0;background:#141516;box-shadow:inset 0 0 0 1px var(--ln2);padding:0 12px;font:500 15px var(--ui);color:var(--t1);outline:none}
+.cin input:focus{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.cout .r{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 0;border-bottom:1px solid var(--ln);font-size:14px;color:var(--t3)}
+.cout .r b{color:var(--t1);font-weight:560;font-variant-numeric:tabular-nums}
+.cout .r.hi b{font-size:24px}
 
 /* faq */
 .faqs{padding:170px 0 0}
@@ -196,7 +224,7 @@ img{display:block;max-width:100%}
 
 /* footer */
 footer{border-top:1px solid var(--ln);padding:56px 0 40px}
-.fgrid{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:30px}
+.fgrid{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:30px}
 .fgrid h4{font:500 13px var(--ui);color:var(--t1);margin-bottom:14px}
 .fgrid a:not(.brand),.fgrid span{display:block;font:400 13px var(--ui);color:var(--t3);margin-bottom:9px}
 .fgrid a:hover{color:var(--t1)}
@@ -212,7 +240,8 @@ footer{border-top:1px solid var(--ln);padding:56px 0 40px}
   .phone{right:20px;width:260px;height:420px}
   .figs{grid-template-columns:1fr}
   .fig{border-right:0;margin-right:0;border-bottom:1px solid var(--ln);padding-bottom:20px}
-  .feat .top,.inc,.faq{grid-template-columns:1fr}
+  .feat .top,.inc,.faq,.flag,.assure,.calc{grid-template-columns:1fr}
+  .flag{padding:24px}
   .duo{grid-template-columns:1fr;justify-items:center}
   .flow{grid-template-columns:1fr 1fr}
   .line{grid-template-columns:1fr;gap:40px}
@@ -240,7 +269,7 @@ footer{border-top:1px solid var(--ln);padding:56px 0 40px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.chat .m,.booked{animation:none}}
 </style>
-<!-- Meta Pixel: Averon Scale -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://averonscale.com/#org", "name": "Averon Scale", "url": "https://averonscale.com/", "logo": "https://averonscale.com/brand/icon-512.png", "email": "hello@averonscale.com", "description": "Custom business systems and ads for home service companies: lead answering and booking, websites, CRMs and back offices.", "address": {"@type": "PostalAddress", "addressLocality": "Houston", "addressRegion": "TX", "addressCountry": "US"}, "areaServed": {"@type": "Country", "name": "United States"}}, {"@type": "WebSite", "@id": "https://averonscale.com/#site", "url": "https://averonscale.com/", "name": "Averon Scale", "publisher": {"@id": "https://averonscale.com/#org"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who is this for?", "acceptedAnswer": {"@type": "Answer", "text": "Established home service companies whose jobs are worth thousands: roofers, remodelers, pool builders, HVAC and the like. When one booked job pays for a lot, every missed lead and every hour lost to admin is expensive."}}, {"@type": "Question", "name": "Do we have to switch software?", "acceptedAnswer": {"@type": "Answer", "text": "No. Automate and Growth work with the tools you have. Averon OS replaces disconnected tools only where that helps, and we move your data over and train your team before anything switches."}}, {"@type": "Question", "name": "What if it doesn't work the way we agreed?", "acceptedAnswer": {"@type": "Answer", "text": "Before work starts we write down what the system does and how it will be tested. If something we agreed on fails that testing, we fix it at no extra development charge before you sign off."}}, {"@type": "Question", "name": "Will it say something wrong to a customer?", "acceptedAnswer": {"@type": "Answer", "text": "It answers only from the facts you give it: your services, your area, your hours. It never quotes a price. When it isn't sure, it hands the conversation to you instead of guessing."}}, {"@type": "Question", "name": "Does it sound like a robot?", "acceptedAnswer": {"@type": "Answer", "text": "It's written from the way you already talk to customers, and you try it yourself before it goes live."}}, {"@type": "Question", "name": "Do I need a new website?", "acceptedAnswer": {"@type": "Answer", "text": "No. It goes on the site you have. If your site is costing you leads, the Growth System rebuilds it."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on which build fits. You get one clear number on a short call, after we've looked at your business and run your numbers with you, and nothing starts until the scope is in writing."}}, {"@type": "Question", "name": "Where are you based?", "acceptedAnswer": {"@type": "Answer", "text": "Houston, Texas. We work with businesses anywhere in the US."}}]}]}</script><!-- Meta Pixel: Averon Scale -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','1146721501546311');fbq('track','PageView');
@@ -250,14 +279,14 @@ fbq('init','1146721501546311');fbq('track','PageView');
 <body>
 <nav class="nav" id="nav"><div class="w">
   <a class="brand" href="/"><img src="/brand/favicon-64.png" alt="">Averon Scale</a>
-  <div class="links"><a href="#answer">Answer</a><a href="#inbox">Inbox</a><a href="#office">Back office</a><a href="#ads">Ads</a><a href="#builds">Builds</a></div>
+  <div class="links"><a href="#answer">Answer</a><a href="#office">Back office</a><a href="#builds">Builds</a><a href="#numbers">Your numbers</a><a href="/guides/">Guides</a></div>
   <div class="r"><a class="lk" href="/brands/">Clothing brands</a><a class="b b-w" href="#start">See it on your site</a></div>
 </div></nav>
 
 <header class="hero"><div class="w">
-  <h1 class="rv">The booking system for home service companies</h1>
-  <div class="row rv"><p class="sub">Answers every lead in seconds, books the estimate on your calendar and follows up until they say yes. Built for roofers, remodelers, pool and HVAC companies.</p></div>
-  <div class="ctas rv"><a class="b b-w" href="#start">See it on your site</a><a class="b b-d" href="#answer">Watch it book a job</a></div>
+  <h1 class="rv">One connected system for your home service company</h1>
+  <div class="row rv"><p class="sub">From the first ad click to the finished job: the assistant that answers and books in seconds, the follow-up, the website, and the CRM and back office your team runs on. Built around how your company already works.</p></div>
+  <div class="ctas rv"><a class="b b-w" href="#start">See it built for your business</a><a class="b b-d" href="#numbers">Run your numbers</a></div>
 </div>
 <div class="shot rv">
   <div class="frame"><img src="/img/inbox.jpg" alt="The lead inbox: every conversation in one place, the assistant answering, the owner's controls" width="2000" height="1137"></div>
@@ -266,7 +295,7 @@ fbq('init','1146721501546311');fbq('track','PageView');
 </div></header>
 
 <section class="say"><div class="w">
-  <p class="rv">Every lead answered. Every job booked. <span>Most jobs are lost before the owner sees the lead: the form comes in at night, nobody answers, and the homeowner calls the next company in the morning. This closes that gap.</span></p>
+  <p class="rv">Answered in seconds, day or night. <span>Many jobs are lost before the owner sees the lead: the form comes in at night, nobody answers, and the homeowner calls the next company in the morning. This closes that gap.</span></p>
   <div class="figs">
     <div class="fig rv"><div class="k">FIG 0.1</div><svg viewBox="0 0 240 180" fill="none" stroke="currentColor" stroke-width="1"><g opacity=".9">
 <path d="M60 70 L120 40 L180 70 L120 100 Z"/><path d="M60 70 V80 L120 110 L180 80 V70"/>
@@ -282,7 +311,7 @@ fbq('init','1146721501546311');fbq('track','PageView');
 <path d="M70 60 L130 30 L190 60 L130 90 Z" opacity=".3"/><path d="M60 78 L120 48 L180 78 L120 108 Z" opacity=".5"/>
 <path d="M50 96 L110 66 L170 96 L110 126 Z"/><path d="M50 96 V106 L110 136 L170 106 V96"/>
 <path d="M80 96 L104 84 M86 102 L122 84 M92 108 L112 98" opacity=".8"/>
-<circle cx="140" cy="99" r="5"/></g></svg><h3>Never drops a lead</h3><p>Every conversation logged by stage and followed up until a yes or a no.</p></div>
+<circle cx="140" cy="99" r="5"/></g></svg><h3>Follows up every lead</h3><p>Every conversation logged by stage and followed up on a schedule until a yes or a no.</p></div>
   </div>
 </div></section>
 
@@ -327,28 +356,57 @@ fbq('init','1146721501546311');fbq('track','PageView');
 </div></section>
 
 <section class="builds" id="builds"><div class="w">
-  <h2 class="rv">Three ways to start</h2>
-  <p class="lead2 rv">Each build is made for your business and scoped in writing before any work starts. You get one clear price on a short call.</p>
-  <div class="line">
-    <div class="bd rv"><span class="k">BUILD 01</span><h3>AI Automation</h3><p>Every lead answered in seconds and booked, day or night.</p>
-      <ul><li>Chat trained on your business</li><li>Booking on your calendar</li><li>Follow-up emails and texts</li></ul></div>
-    <div class="bd rv"><span class="k">BUILD 02</span><h3>AI Growth System</h3><p>A site built to turn ad clicks into booked jobs, with the system behind it.</p>
-      <ul><li>Everything in Build 01</li><li>Custom website and ad pages</li><li>Instagram messages answered</li></ul></div>
-    <div class="bd rv"><span class="k">BUILD 03</span><h3>AI Business Infrastructure</h3><p>The back office your company runs on, built around how you work.</p>
-      <ul><li>Everything in Build 02</li><li>Custom CRM, staff logins</li><li>Data moved over, staff trained</li></ul></div>
+  <h2 class="rv">Start where it pays.<br>Grow into the whole system.</h2>
+  <p class="lead2 rv">Every build is made for your company and scoped in writing before work starts. You see it working with your business in it before you buy, and you get one clear price on a short call.</p>
+  <div class="flag rv">
+    <div><span class="k">FLAGSHIP</span><h3>Averon OS</h3><p class="big">Your whole business. One connected system. Built around you.</p>
+      <p>For established companies with a team, more than one tool and too much admin. Customers, jobs, estimates, crews and numbers in one place, with the lead side built in.</p></div>
+    <ul>
+      <li><b>Win the work</b>Website, ad pages and lead capture</li>
+      <li><b>Book it</b>Answering, qualifying, booking and follow-up</li>
+      <li><b>Run it</b>Custom CRM for customers, jobs and estimates</li>
+      <li><b>Your team</b>Staff logins, roles and an assistant that answers from your records</li>
+      <li><b>See it</b>Owner dashboards and reporting</li>
+      <li><b>Switch over</b>Your data moved, your tools connected, your team trained</li>
+    </ul>
   </div>
-  <div class="terms rv"><span>You see it working before you pay</span><span>Scoped in writing first</span><span>Ongoing care with fixes included</span><span>Your accounts stay yours</span></div>
+  <div class="line line2">
+    <div class="bd rv"><span class="k">ENTRY POINT</span><h3>Averon Automate</h3><p>Every inquiry answered in seconds, qualified and booked, on the tools you already have.</p>
+      <ul><li>Assistant trained on your business</li><li>Qualifying and calendar booking</li><li>Email and text follow-up</li><li>Hands off to you when it should</li></ul></div>
+    <div class="bd rv"><span class="k">ENTRY POINT</span><h3>Averon Growth</h3><p>A site and pipeline built to turn ad clicks into booked jobs.</p>
+      <ul><li>Everything in Automate</li><li>Custom website and ad pages</li><li>Instagram messages answered</li><li>One lead pipeline with reporting</li></ul></div>
+  </div>
+  <div class="assure rv"><div><span class="k">THE AVERON BUILD ASSURANCE</span><p>Before work starts, we agree in writing what your system does, the milestones, and how each part will be tested. If something we agreed on fails that testing, we fix it at no extra development charge before you sign off.</p></div>
+    <ul><li>See it with your business in it before you buy</li><li>Payments tied to milestones</li><li>Your data and accounts stay yours</li><li>Ongoing care with fixes included</li></ul></div>
+</div></section>
+
+<section class="feat" id="numbers"><div class="w">
+  <div class="top rv"><h2>Run your<br>own numbers</h2><div><p>What is one more job worth to you? Put in your own numbers. This is a way to size what slow answers and lost follow-up could be costing, not a promise of results.</p></div></div>
+  <div class="calc rv">
+    <div class="cin">
+      <label>Leads a month<input type="number" inputmode="numeric" min="0" id="c-leads" value="60"></label>
+      <label>Average job value, in dollars<input type="number" inputmode="numeric" min="0" id="c-job" value="15000"></label>
+      <label>Gross margin, percent<input type="number" inputmode="numeric" min="0" max="100" id="c-margin" value="25"></label>
+      <label>Of every 100 leads, how many you win now<input type="number" inputmode="numeric" min="0" max="100" id="c-win" value="10"></label>
+      <label>Extra wins per 100 leads, if more get answered and followed up<input type="number" inputmode="decimal" min="0" max="100" step="0.5" id="c-extra" value="2"></label>
+    </div>
+    <div class="cout">
+      <div class="r"><span>Jobs a year now</span><b id="o-jobs"></b></div>
+      <div class="r"><span>Revenue a year from those leads</span><b id="o-rev"></b></div>
+      <div class="r"><span>Gross profit on one job</span><b id="o-gpj"></b></div>
+      <div class="r"><span>Extra jobs a year</span><b id="o-xjobs"></b></div>
+      <div class="r"><span>Extra revenue a year</span><b id="o-xrev"></b></div>
+      <div class="r hi"><span>Extra gross profit a year</span><b id="o-xgp"></b></div>
+      <div class="r"><span>Over 3 years</span><b id="o-x3"></b></div>
+      <div class="r"><span>Over 5 years</span><b id="o-x5"></b></div>
+      <p class="note">Example numbers until you change them. Gross profit only, before the cost of any system, and it assumes you have the crews for the extra work. Hold it up against the price we give you on the call.</p>
+    </div>
+  </div>
 </div></section>
 
 <section class="faqs" id="faq"><div class="w faq">
   <h2 class="rv">Questions</h2>
-  <div class="qa rv">
-    <details><summary>Who is this for?</summary><p>Home service companies whose jobs are worth thousands: roofers, remodelers, pool builders, HVAC and the like. When one booked job pays for a lot, every missed lead is expensive.</p></details>
-    <details><summary>Will it say something wrong to a customer?</summary><p>It answers only from the facts you give it: your services, your area, your hours. It never quotes a price. When it isn't sure, it hands the conversation to you instead of guessing.</p></details>
-    <details><summary>Does it sound like a robot?</summary><p>It's written from the way you already talk to customers, and you try it yourself before it goes live.</p></details>
-    <details><summary>Do I need a new website?</summary><p>No. It goes on the site you have. If your site is costing you leads, the Growth System rebuilds it.</p></details>
-    <details><summary>What does it cost?</summary><p>It depends on which build fits. You get one clear number on a short call, after we've looked at your business, and nothing starts until the scope is in writing.</p></details>
-    <details><summary>Where are you based?</summary><p>Houston, Texas. We work with businesses anywhere in the US.</p></details>
+  <div class="qa rv"><details><summary>Who is this for?</summary><p>Established home service companies whose jobs are worth thousands: roofers, remodelers, pool builders, HVAC and the like. When one booked job pays for a lot, every missed lead and every hour lost to admin is expensive.</p></details><details><summary>Do we have to switch software?</summary><p>No. Automate and Growth work with the tools you have. Averon OS replaces disconnected tools only where that helps, and we move your data over and train your team before anything switches.</p></details><details><summary>What if it doesn't work the way we agreed?</summary><p>Before work starts we write down what the system does and how it will be tested. If something we agreed on fails that testing, we fix it at no extra development charge before you sign off.</p></details><details><summary>Will it say something wrong to a customer?</summary><p>It answers only from the facts you give it: your services, your area, your hours. It never quotes a price. When it isn't sure, it hands the conversation to you instead of guessing.</p></details><details><summary>Does it sound like a robot?</summary><p>It's written from the way you already talk to customers, and you try it yourself before it goes live.</p></details><details><summary>Do I need a new website?</summary><p>No. It goes on the site you have. If your site is costing you leads, the Growth System rebuilds it.</p></details><details><summary>What does it cost?</summary><p>It depends on which build fits. You get one clear number on a short call, after we've looked at your business and run your numbers with you, and nothing starts until the scope is in writing.</p></details><details><summary>Where are you based?</summary><p>Houston, Texas. We work with businesses anywhere in the US.</p></details>
   </div>
 </div></section>
 
@@ -372,10 +430,11 @@ fbq('init','1146721501546311');fbq('track','PageView');
 
 <footer><div class="w">
   <div class="fgrid">
-    <div><a class="brand" href="/" style="color:var(--t1)"><img src="/brand/favicon-64.png" alt="">Averon Scale</a><span style="margin-top:12px;max-width:30ch">Booking systems and ads for home service businesses. Houston, Texas.</span></div>
+    <div><a class="brand" href="/" style="color:var(--t1)"><img src="/brand/favicon-64.png" alt="">Averon Scale</a><span style="margin-top:12px;max-width:30ch">Custom business systems and ads for home service companies. Houston, Texas.</span></div>
     <div><h4>System</h4><a href="#answer">Answer and book</a><a href="#inbox">Lead inbox</a><a href="#office">Back office</a><a href="#ads">Ads</a></div>
-    <div><h4>Company</h4><a href="#builds">Builds</a><a href="#faq">Questions</a><a href="/brands/">Clothing brands</a></div>
-    <div><h4>Contact</h4><a href="mailto:hello@averonscale.com">hello@averonscale.com</a><a href="https://calendly.com/treycurry26/ads-discovery" target="_blank" rel="noopener">Book a call</a></div>
+    <div><h4>Trades</h4><a href="/roofing/">Roofing</a><a href="/hvac/">HVAC</a><a href="/plumbing/">Plumbing</a><a href="/remodeling/">Remodeling</a><a href="/pools/">Pool builders</a><a href="/houston/">Houston</a></div>
+    <div><h4>Guides</h4><a href="/guides/speed-to-lead/">Speed to lead</a><a href="/guides/answering-service-vs-booking-system/">Answering service or booking system</a><a href="/guides/after-hours-leads/">After-hours leads</a><a href="/guides/">All guides</a></div>
+    <div><h4>Company</h4><a href="#builds">Builds</a><a href="#faq">Questions</a><a href="/brands/">Clothing brands</a><a href="mailto:hello@averonscale.com">hello@averonscale.com</a><a href="https://calendly.com/treycurry26/ads-discovery" target="_blank" rel="noopener">Book a call</a></div>
   </div>
   <div class="legal"><span>&copy; 2026 Averon Scale</span><a href="/privacy.html">Privacy</a></div>
 </div></footer>
@@ -475,6 +534,130 @@ fbq('init','1146721501546311');fbq('track','PageView');
     });
   });
 })();
+</script><script>
+(function () {
+  function v(id) { var n = parseFloat(document.getElementById(id).value); return isFinite(n) && n > 0 ? n : 0; }
+  function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+  function num(n) { return (Math.round(n * 10) / 10).toLocaleString("en-US"); }
+  function run() {
+    var leads = v("c-leads") * 12, job = v("c-job"), m = Math.min(v("c-margin"), 100) / 100,
+        win = Math.min(v("c-win"), 100) / 100, x = Math.min(v("c-extra"), 100) / 100;
+    var jobs = leads * win, gpj = job * m, xj = leads * x, xgp = xj * gpj;
+    var out = { "o-jobs": num(jobs), "o-rev": money(jobs * job), "o-gpj": money(gpj), "o-xjobs": num(xj),
+                "o-xrev": money(xj * job), "o-xgp": money(xgp), "o-x3": money(xgp * 3), "o-x5": money(xgp * 5) };
+    for (var k in out) document.getElementById(k).textContent = out[k];
+  }
+  ["c-leads", "c-job", "c-margin", "c-win", "c-extra"].forEach(function (id) { document.getElementById(id).addEventListener("input", run); });
+  run();
+})();
+</script><!-- Averon site chat window (2026-12-02). Talks to the averon-chat Worker. If the Worker can't answer (no key yet,
+     down, rate limited), it switches to a short form that saves website + email to the same sheet as the site form. -->
+<style>
+.ac-btn{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 14px;border-radius:999px;border:0;cursor:pointer;background:var(--t1,#f7f8f8);color:#08090a;font:560 14px Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.ac-btn svg{width:18px;height:18px}
+.ac-btn.hide{display:none}
+.ac-p{position:fixed;right:20px;bottom:20px;z-index:61;width:370px;height:min(560px,calc(100vh - 40px));display:none;flex-direction:column;border-radius:16px;overflow:hidden;background:#0f1011;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 30px 80px rgba(0,0,0,.6);font:400 14px/1.45 Inter,system-ui,sans-serif;color:#f7f8f8}
+.ac-p.on{display:flex}
+.ac-hd{display:flex;align-items:center;gap:10px;padding:14px 14px 12px;border-bottom:1px solid rgba(255,255,255,.08)}
+.ac-hd img{width:26px;height:26px;border-radius:6px;filter:grayscale(1)}
+.ac-hd b{display:block;font:600 14px Inter,sans-serif}
+.ac-hd span{display:block;font:400 12px Inter,sans-serif;color:#8a8f98}
+.ac-x{margin-left:auto;width:30px;height:30px;border-radius:8px;border:0;background:transparent;color:#8a8f98;font:400 20px/1 Inter,sans-serif;cursor:pointer}
+.ac-x:hover{background:#1d1e20;color:#f7f8f8}
+.ac-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.ac-m{max-width:86%;padding:9px 12px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word}
+.ac-m a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.ac-bot{align-self:flex-start;background:#1a1b1d;border-bottom-left-radius:4px}
+.ac-me{align-self:flex-end;background:#f7f8f8;color:#08090a;border-bottom-right-radius:4px}
+.ac-dots{align-self:flex-start;background:#1a1b1d;border-radius:14px;padding:12px 14px;display:flex;gap:5px}
+.ac-dots i{width:6px;height:6px;border-radius:50%;background:#8a8f98;animation:acb 1s infinite}
+.ac-dots i:nth-child(2){animation-delay:.15s}.ac-dots i:nth-child(3){animation-delay:.3s}
+@keyframes acb{0%,60%,100%{opacity:.3}30%{opacity:1}}
+.ac-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ac-chip{height:30px;padding:0 11px;border-radius:999px;border:0;background:#1d1e20;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:#d0d6e0;font:500 12.5px Inter,sans-serif;cursor:pointer}
+.ac-chip:hover{color:#f7f8f8;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.ac-in{display:flex;gap:8px;padding:10px;border-top:1px solid rgba(255,255,255,.08)}
+.ac-in input{flex:1;min-width:0;height:40px;border-radius:999px;border:0;background:#141516;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);padding:0 14px;color:#f7f8f8;font:500 14px Inter,sans-serif;outline:none}
+.ac-in input:focus{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.ac-in button{height:40px;padding:0 14px;border-radius:999px;border:0;background:#f7f8f8;color:#08090a;font:560 13px Inter,sans-serif;cursor:pointer}
+.ac-in button[disabled]{opacity:.5;cursor:wait}
+.ac-ft{padding:0 12px 10px;font:400 11px Inter,sans-serif;color:#62666d;text-align:center}
+.ac-form{display:grid;gap:6px;margin-top:4px}
+.ac-form input{height:36px;border-radius:10px;border:0;background:#141516;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);padding:0 12px;color:#f7f8f8;font:500 13px Inter,sans-serif;outline:none}
+.ac-form button{height:36px;border-radius:999px;border:0;background:#f7f8f8;color:#08090a;font:560 13px Inter,sans-serif;cursor:pointer}
+@media (max-width:600px){
+  .ac-btn{bottom:68px;right:12px}
+  .ac-p{right:0;bottom:0;width:100%;height:100%;border-radius:0}
+}
+</style>
+<button class="ac-btn" id="ac-btn" type="button" aria-label="Open chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Ask us anything</button>
+<div class="ac-p" id="ac-p" role="dialog" aria-label="Chat with Averon Scale">
+  <div class="ac-hd"><img src="/brand/favicon-64.png" alt=""><div><b>Averon Scale</b><span>Usually answers in seconds</span></div><button class="ac-x" id="ac-x" type="button" aria-label="Close chat">&times;</button></div>
+  <div class="ac-log" id="ac-log" aria-live="polite"></div>
+  <form class="ac-in" id="ac-in" autocomplete="off"><input id="ac-t" maxlength="1200" placeholder="Type a message" aria-label="Message"><button type="submit">Send</button></form>
+  <div class="ac-ft">An assistant answers here. It never quotes prices.</div>
+</div>
+<script>
+(function () {
+  var API = "https://averon-chat.ryan-d68.workers.dev/chat", FORM = "https://script.google.com/macros/s/AKfycby5DB3YlIlwrNe3bXu2bcZ8g4V5mltjDd8-gWjfH8ndT7OLCzyLyXo-dgZF9gMq_yrG/exec",
+      CAL = "https://calendly.com/treycurry26/ads-discovery", KEY = "averon-chat-v1",
+      HELLO = "Hi, I'm Averon's assistant, the same kind we build for our clients. What kind of company do you run?",
+      TRADES = ["Roofing", "HVAC", "Plumbing", "Remodeling", "Pools", "Something else"];
+  var btn = document.getElementById("ac-btn"), p = document.getElementById("ac-p"), log = document.getElementById("ac-log"),
+      form = document.getElementById("ac-in"), box = document.getElementById("ac-t"), send = form.querySelector("button");
+  var hist = [], busy = false, offline = false;
+  try { hist = JSON.parse(sessionStorage.getItem(KEY) || "[]"); if (!Array.isArray(hist)) hist = []; } catch (e) { hist = []; }
+  function store() { try { sessionStorage.setItem(KEY, JSON.stringify(hist.slice(-24))); } catch (e) {} }
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function linkify(s) { return esc(s).replace(/(https?:\/\/[^\s)]+[^\s).,])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/([\w.+-]+@[\w-]+\.[\w.]+[a-z])/gi, '<a href="mailto:$1">$1</a>'); }
+  function add(who, text) { var d = document.createElement("div"); d.className = "ac-m " + (who === "user" ? "ac-me" : "ac-bot"); d.innerHTML = linkify(text); log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
+  function chips() {
+    var c = document.createElement("div"); c.className = "ac-chips";
+    TRADES.forEach(function (t) { var b = document.createElement("button"); b.type = "button"; b.className = "ac-chip"; b.textContent = t; b.onclick = function () { c.remove(); talk(t); }; c.appendChild(b); });
+    log.appendChild(c);
+  }
+  function render() { log.innerHTML = ""; add("bot", HELLO); hist.forEach(function (m) { add(m.role, m.content); }); if (!hist.length) chips(); }
+  function fallback() {
+    if (offline) return; offline = true;
+    add("bot", "I can't answer live right now. Leave your website and email and we'll look at your site and send back what it would answer and book. Or book a 15 minute call: " + CAL);
+    var f = document.createElement("form"); f.className = "ac-form";
+    f.innerHTML = '<input name="site" placeholder="Your website" aria-label="Your website"><input name="email" type="email" placeholder="Email" aria-label="Email"><button type="submit">Send it to me</button>';
+    f.onsubmit = function (e) {
+      e.preventDefault();
+      var site = f.site.value.trim().replace(/^https?:\/\//i, "").replace(/\/.*$/, ""), em = f.email.value.trim();
+      if (!/\.[a-z]{2,}$/i.test(site) || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { f.querySelector("button").textContent = "Add a website and email"; return; }
+      var d = new URLSearchParams({ website: "", running_ads: "Service business (site chat)", site: site, instagram: site, email: em, page: location.pathname, source: "site-chat", campaign: hist.filter(function (m) { return m.role === "user"; }).map(function (m) { return m.content; }).join(" / ").slice(0, 300) });
+      f.querySelector("button").disabled = true;
+      fetch(FORM, { method: "POST", body: d }).then(function (r) { return r.json(); }).then(function (j) {
+        f.remove(); add("bot", j && j.success ? "Got it. We'll look at your site and send it to your inbox." : "That did not go through. Email hello@averonscale.com with your website and we'll send it.");
+        if (j && j.success && window.fbq) fbq("track", "Lead");
+      }).catch(function () { f.remove(); add("bot", "That did not go through. Email hello@averonscale.com with your website and we'll send it."); });
+    };
+    log.appendChild(f); log.scrollTop = log.scrollHeight;
+  }
+  function talk(text) {
+    text = (text || "").trim(); if (!text || busy) return;
+    if (offline) { add("user", text); hist.push({ role: "user", content: text }); store(); return; }
+    var c = log.querySelector(".ac-chips"); if (c) c.remove();
+    add("user", text); hist.push({ role: "user", content: text }); store();
+    busy = true; send.disabled = true;
+    var dots = document.createElement("div"); dots.className = "ac-dots"; dots.innerHTML = "<i></i><i></i><i></i>"; log.appendChild(dots); log.scrollTop = log.scrollHeight;
+    var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 30000);
+    fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: (function (h) { while (h.length && h[0].role !== "user") h = h.slice(1); return h; })(hist.slice(-23)), page: location.pathname }), signal: ctl.signal })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (j) {
+        if (!j || !j.reply) throw 0;
+        add("bot", j.reply); hist.push({ role: "assistant", content: j.reply }); store();
+        if (j.saved && window.fbq) fbq("track", "Lead");
+      })
+      .catch(function () { hist.pop(); store(); fallback(); })
+      .then(function () { clearTimeout(timer); dots.remove(); busy = false; send.disabled = false; });
+  }
+  btn.onclick = function () { p.classList.add("on"); btn.classList.add("hide"); if (!log.childElementCount) render(); setTimeout(function () { box.focus(); }, 50); };
+  document.getElementById("ac-x").onclick = function () { p.classList.remove("on"); btn.classList.remove("hide"); };
+  form.onsubmit = function (e) { e.preventDefault(); var t = box.value; box.value = ""; talk(t); };
+})();
 </script>
+
 </body>
 </html>
