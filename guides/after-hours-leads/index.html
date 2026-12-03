@@ -303,8 +303,11 @@ fbq('init','1146721501546311');fbq('track','PageView');
       TRADES = ["Roofing", "HVAC", "Plumbing", "Remodeling", "Pools", "Something else"];
   var btn = document.getElementById("ac-btn"), p = document.getElementById("ac-p"), log = document.getElementById("ac-log"),
       form = document.getElementById("ac-in"), box = document.getElementById("ac-t"), send = form.querySelector("button");
-  var hist = [], busy = false, offline = false;
-  try { hist = JSON.parse(sessionStorage.getItem(KEY) || "[]"); if (!Array.isArray(hist)) hist = []; } catch (e) { hist = []; }
+  var hist = [], busy = false, offline = false, saved = false;
+  try { hist = JSON.parse(sessionStorage.getItem(KEY) || "[]"); if (!Array.isArray(hist)) hist = []; saved = sessionStorage.getItem(KEY + "-saved") === "1"; } catch (e) { hist = []; }
+  hist = hist.filter(function (m) { return m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string"; });
+  while (hist.length && hist[hist.length - 1].role === "user") hist.pop();   // a reply that never arrived (page changed mid-reply)
+  function cell(v) { v = String(v || "").slice(0, 300); return /^[=+\-@]/.test(v) ? "'" + v : v; }
   function store() { try { sessionStorage.setItem(KEY, JSON.stringify(hist.slice(-24))); } catch (e) {} }
   function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function linkify(s) { return esc(s).replace(/(https?:\/\/[^\s)]+[^\s).,])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/([\w.+-]+@[\w-]+\.[\w.]+[a-z])/gi, '<a href="mailto:$1">$1</a>'); }
@@ -317,6 +320,7 @@ fbq('init','1146721501546311');fbq('track','PageView');
   function render() { log.innerHTML = ""; add("bot", HELLO); hist.forEach(function (m) { add(m.role, m.content); }); if (!hist.length) chips(); }
   function fallback() {
     if (offline) return; offline = true;
+    form.style.display = "none";   // the form below is the only way to send from here
     add("bot", "I can't answer live right now. Leave your website and email and we'll look at your site and send back what it would answer and book. Or book a 15 minute call: " + CAL);
     var f = document.createElement("form"); f.className = "ac-form";
     f.innerHTML = '<input name="site" placeholder="Your website" aria-label="Your website"><input name="email" type="email" placeholder="Email" aria-label="Email"><button type="submit">Send it to me</button>';
@@ -324,7 +328,7 @@ fbq('init','1146721501546311');fbq('track','PageView');
       e.preventDefault();
       var site = f.site.value.trim().replace(/^https?:\/\//i, "").replace(/\/.*$/, ""), em = f.email.value.trim();
       if (!/\.[a-z]{2,}$/i.test(site) || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { f.querySelector("button").textContent = "Add a website and email"; return; }
-      var d = new URLSearchParams({ website: "", running_ads: "Service business (site chat)", site: site, instagram: site, email: em, page: location.pathname, source: "site-chat", campaign: hist.filter(function (m) { return m.role === "user"; }).map(function (m) { return m.content; }).join(" / ").slice(0, 300) });
+      var d = new URLSearchParams({ website: "", running_ads: "Service business (site chat)", site: site, instagram: site, email: em, page: location.pathname, source: "site-chat", campaign: cell(hist.filter(function (m) { return m.role === "user"; }).map(function (m) { return m.content; }).join(" / ")) });
       f.querySelector("button").disabled = true;
       fetch(FORM, { method: "POST", body: d }).then(function (r) { return r.json(); }).then(function (j) {
         f.remove(); add("bot", j && j.success ? "Got it. We'll look at your site and send it to your inbox." : "That did not go through. Email hello@averonscale.com with your website and we'll send it.");
@@ -335,18 +339,18 @@ fbq('init','1146721501546311');fbq('track','PageView');
   }
   function talk(text) {
     text = (text || "").trim(); if (!text || busy) return;
-    if (offline) { add("user", text); hist.push({ role: "user", content: text }); store(); return; }
+    if (offline) return;
     var c = log.querySelector(".ac-chips"); if (c) c.remove();
     add("user", text); hist.push({ role: "user", content: text }); store();
     busy = true; send.disabled = true;
     var dots = document.createElement("div"); dots.className = "ac-dots"; dots.innerHTML = "<i></i><i></i><i></i>"; log.appendChild(dots); log.scrollTop = log.scrollHeight;
     var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 30000);
-    fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: (function (h) { while (h.length && h[0].role !== "user") h = h.slice(1); return h; })(hist.slice(-23)), page: location.pathname }), signal: ctl.signal })
+    fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: (function (h) { while (h.length && h[0].role !== "user") h = h.slice(1); return h; })(hist.slice(-23)), page: location.pathname, saved: saved }), signal: ctl.signal })
       .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
       .then(function (j) {
         if (!j || !j.reply) throw 0;
         add("bot", j.reply); hist.push({ role: "assistant", content: j.reply }); store();
-        if (j.saved && window.fbq) fbq("track", "Lead");
+        if (j.saved) { saved = true; try { sessionStorage.setItem(KEY + "-saved", "1"); } catch (e) {} if (window.fbq) fbq("track", "Lead"); }
       })
       .catch(function () { hist.pop(); store(); fallback(); })
       .then(function () { clearTimeout(timer); dots.remove(); busy = false; send.disabled = false; });
