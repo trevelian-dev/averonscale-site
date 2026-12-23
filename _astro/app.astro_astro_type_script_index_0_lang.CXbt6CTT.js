@@ -1,0 +1,1 @@
+import{t as e}from"./attribution.DR6PUdKn.js";import{i as t,n}from"./track.Cxn_Vdpz.js";e();var r=``;try{r=localStorage.getItem(`averon.analytics`)??``}catch{}r===`yes`&&n(),self===top&&t();
