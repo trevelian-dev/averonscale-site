@@ -20,7 +20,7 @@ jobs:
       - name: Open or update one issue when something is wrong, close it when it is fixed
         env: { GH_TOKEN: '${{ github.token }}', REPO: '${{ github.repository }}', CODE: '${{ steps.read.outputs.code }}' }
         run: |
-          n=$(gh issue list -R "$REPO" --state open --search 'in:title "Site watch"' --json number --jq '.[0].number // empty')
+          n=$(gh issue list -R "$REPO" --author "app/github-actions" --state open --search 'in:title "Site watch"' --json number --jq '.[0].number // empty')
           if [ "$CODE" != 0 ]; then
             if [ -n "$n" ]; then gh issue comment "$n" -R "$REPO" -F report.txt; else gh issue create -R "$REPO" -t 'Site watch: something is wrong' -F report.txt; fi
             exit 1
