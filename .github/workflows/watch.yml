@@ -1,0 +1,27 @@
+name: Watch the site
+on:
+  schedule: [{ cron: '17 13 * * *' }]
+  workflow_dispatch:
+permissions: { contents: read, issues: write }
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Read every page
+        id: read
+        run: |
+          set +e
+          node .github/watch.mjs > report.txt; code=$?
+          cat report.txt; echo "code=$code" >> "$GITHUB_OUTPUT"
+      - name: Open or update one issue when something is wrong, close it when it is fixed
+        env: { GH_TOKEN: '${{ github.token }}', REPO: '${{ github.repository }}', CODE: '${{ steps.read.outputs.code }}' }
+        run: |
+          n=$(gh issue list -R "$REPO" --state open --search 'in:title "Site watch"' --json number --jq '.[0].number // empty')
+          if [ "$CODE" != 0 ]; then
+            if [ -n "$n" ]; then gh issue comment "$n" -R "$REPO" -F report.txt; else gh issue create -R "$REPO" -t 'Site watch: something is wrong' -F report.txt; fi
+            exit 1
+          elif [ -n "$n" ]; then gh issue close "$n" -R "$REPO" -c 'Everything answers again.'; fi
