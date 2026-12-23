@@ -1,0 +1,1 @@
+var e=e=>requestAnimationFrame(()=>{let t=e?.closest(`.screen`)??e;t&&t.getBoundingClientRect().top<0&&t.scrollIntoView({block:`start`})});export{e as t};
